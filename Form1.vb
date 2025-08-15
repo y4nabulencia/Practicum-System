@@ -29,6 +29,41 @@ Public Class Form1
         Next
         Return jobs
     End Function
+    Public Class FormHandlers
+
+        Public Shared Sub EnableButton(btn As Button, txtTitle As TextBox, txtDescription As TextBox)
+            btn.Enabled = Not String.IsNullOrWhiteSpace(txtTitle.Text) AndAlso
+                      Not String.IsNullOrWhiteSpace(txtDescription.Text)
+        End Sub
+
+        Public Shared Sub DTPHandler2(dtp As DateTimePicker)
+            dtp.Format = DateTimePickerFormat.Long
+            dtp.CustomFormat = Nothing
+        End Sub
+
+        Public Shared Sub DTPHandler1(dtp As DateTimePicker)
+            dtp.Format = DateTimePickerFormat.Long
+            dtp.CustomFormat = Nothing
+        End Sub
+
+        Public Shared Sub ColorPickerHandler(colorDialog As ColorDialog, colorBox As Control)
+            If colorDialog.ShowDialog() = DialogResult.OK Then
+                colorBox.BackColor = colorDialog.Color
+            End If
+        End Sub
+
+        Public Shared Sub ClearFields(btn As Button, txtTitle As TextBox, txtDescription As TextBox, lblStats As Label)
+            If txtTitle.Text = "" And Form1.txtDescription.Text = "" Then
+                lblStats.Text = "Nothing to be clear. All fields are empty."
+                lblStats.ForeColor = Color.Green
+                lblStats.Font = New Font("Segoe UI", 9, FontStyle.Italic)
+            Else
+                txtTitle.Clear()
+                txtDescription.Clear()
+            End If
+        End Sub
+
+    End Class
     Public Sub GenerateCalendar(startDate As DateTime)
         pnlCalendar.Controls.Clear()
 
@@ -218,10 +253,6 @@ Public Class Form1
 
         GenerateCalendar(DateTime.Now)
     End Sub
-
-    Private Sub Button1_Click(sender As Object, e As EventArgs)
-
-    End Sub
     Private Sub Tile_Click(sender As Object, e As EventArgs)
         Dim clickedPanel As Panel
 
@@ -370,34 +401,55 @@ Public Class Form1
         pnlCalendar.BringToFront()
     End Sub
 
-    Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         ' Prepare job data
-        Dim jobTitle As String = txtTitle.Text
-        Dim jobDescription As String = txtDescription.Text
-        Dim jobStart As Date = DateTimePicker1.Value
-        Dim jobEnd As Date = DateTimePicker2.Value
-        Dim colorHex As String = ColorTranslator.ToHtml(colorPicker.BackColor)
+        Dim jobTitle = txtTitle.Text
+        Dim jobDescription = txtDescription.Text
+        Dim jobStart = DateTimePicker1.Value
+        Dim jobEnd = DateTimePicker2.Value
+        Dim colorHex = ColorTranslator.ToHtml(colorPicker.BackColor)
 
-        ' Call the addJob function from the DLL
-        GetJob.addJob(jobTitle, jobDescription, jobStart, jobEnd, colorHex, AddressOf GenerateCalendar)
+        If colorPicker.BackColor = Color.Empty OrElse colorPicker.BackColor = SystemColors.Control Then
+            Dim result As DialogResult = MsgBox("You haven't pick color for this job, do you want to proceed?", MessageBoxButtons.YesNo + MessageBoxIcon.Question)
+            If result = DialogResult.Yes Then
+                '/- call the addJob function from the DLL
+                GetJob.addJob(jobTitle, jobDescription, jobStart, jobEnd, colorHex, AddressOf GenerateCalendar)
+            ElseIf result = DialogResult.No Then
+                '/- leave
+            End If
+        Else
+            GetJob.addJob(jobTitle, jobDescription, jobStart, jobEnd, colorHex, AddressOf GenerateCalendar)
+        End If
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        AddJobClass.ClearFields()
+        If txtTitle.Text = "" And txtDescription.Text = "" Then
+            lblStatus.Text = "Nothing to be clear. All fields are empty."
+            lblStatus.ForeColor = Color.Green
+            lblStatus.Font = New Font("Segoe UI", 9, FontStyle.Italic)
+        Else
+            txtTitle.Clear()
+            txtDescription.Clear()
+        End If
     End Sub
     Private Sub txtTitle_TextChanged(sender As Object, e As EventArgs) Handles txtTitle.TextChanged, txtDescription.TextChanged
-        AddJobClass.EnableButton()
+        Button1.Enabled = Not String.IsNullOrWhiteSpace(txtTitle.Text) AndAlso
+                     Not String.IsNullOrWhiteSpace(txtDescription.Text)
     End Sub
 
     Private Sub DateTimePicker1_ValueChanged(sender As Object, e As EventArgs) Handles DateTimePicker1.ValueChanged
-        AddJobClass.DTPHandler1(Me)
+        DateTimePicker1.Format = DateTimePickerFormat.Long
+        DateTimePicker1.CustomFormat = Nothing
     End Sub
 
     Private Sub DateTimePicker2_ValueChanged(sender As Object, e As EventArgs) Handles DateTimePicker2.ValueChanged
-        AddJobClass.DTPHandler2(Me)
+        DateTimePicker2.Format = DateTimePickerFormat.Long
+        DateTimePicker2.CustomFormat = Nothing
     End Sub
 
     Private Sub colorPicker_Click(sender As Object, e As EventArgs) Handles colorPicker.Click
-        AddJobClass.colorPickerHandler()
+        If ColorDialog1.ShowDialog = DialogResult.OK Then
+            colorPicker.BackColor = ColorDialog1.Color
+        End If
     End Sub
 End Class

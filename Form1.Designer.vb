@@ -61,7 +61,10 @@ Partial Class Form1
         pnlDelete = New Panel()
         CustomPanel2 = New CustomPanel()
         Label6 = New Label()
+        Label19 = New Label()
         pnlRecords = New Panel()
+        CustomPanel3 = New CustomPanel()
+        Label7 = New Label()
         Label8 = New Label()
         ColorDialog1 = New ColorDialog()
         Panel2.SuspendLayout()
@@ -72,6 +75,7 @@ Partial Class Form1
         pnlDelete.SuspendLayout()
         CustomPanel2.SuspendLayout()
         pnlRecords.SuspendLayout()
+        CustomPanel3.SuspendLayout()
         SuspendLayout()
         ' 
         ' Panel2
@@ -108,7 +112,7 @@ Partial Class Form1
         ' Label4
         ' 
         Label4.AutoSize = True
-        Label4.Font = New Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label4.Font = New Font("Segoe UI Semibold", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label4.Location = New Point(28, 77)
         Label4.Name = "Label4"
         Label4.Size = New Size(145, 21)
@@ -144,7 +148,7 @@ Partial Class Form1
         BorderlessButton4.BorderThickness = 1
         BorderlessButton4.FlatAppearance.BorderSize = 0
         BorderlessButton4.FlatStyle = FlatStyle.Flat
-        BorderlessButton4.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
+        BorderlessButton4.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
         BorderlessButton4.ForeColor = Color.WhiteSmoke
         BorderlessButton4.Location = New Point(0, 441)
         BorderlessButton4.Name = "BorderlessButton4"
@@ -160,7 +164,7 @@ Partial Class Form1
         BorderlessButton3.BorderThickness = 1
         BorderlessButton3.FlatAppearance.BorderSize = 0
         BorderlessButton3.FlatStyle = FlatStyle.Flat
-        BorderlessButton3.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
+        BorderlessButton3.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
         BorderlessButton3.ForeColor = Color.WhiteSmoke
         BorderlessButton3.Location = New Point(0, 356)
         BorderlessButton3.Name = "BorderlessButton3"
@@ -176,7 +180,7 @@ Partial Class Form1
         BorderlessButton2.BorderThickness = 1
         BorderlessButton2.FlatAppearance.BorderSize = 0
         BorderlessButton2.FlatStyle = FlatStyle.Flat
-        BorderlessButton2.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        BorderlessButton2.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         BorderlessButton2.ForeColor = Color.WhiteSmoke
         BorderlessButton2.Location = New Point(0, 271)
         BorderlessButton2.Name = "BorderlessButton2"
@@ -192,7 +196,7 @@ Partial Class Form1
         BorderlessButton1.BorderThickness = 1
         BorderlessButton1.FlatAppearance.BorderSize = 0
         BorderlessButton1.FlatStyle = FlatStyle.Flat
-        BorderlessButton1.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        BorderlessButton1.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         BorderlessButton1.ForeColor = Color.WhiteSmoke
         BorderlessButton1.Location = New Point(0, 186)
         BorderlessButton1.Name = "BorderlessButton1"
@@ -214,7 +218,7 @@ Partial Class Form1
         ' lblMonth
         ' 
         lblMonth.AutoSize = True
-        lblMonth.Font = New Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        lblMonth.Font = New Font("Segoe UI Semibold", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         lblMonth.Location = New Point(12, 693)
         lblMonth.Name = "lblMonth"
         lblMonth.Size = New Size(58, 21)
@@ -251,10 +255,10 @@ Partial Class Form1
         ' 
         ' Panel3
         ' 
-        Panel3.Controls.Add(pnlAdd)
         Panel3.Controls.Add(pnlDelete)
         Panel3.Controls.Add(pnlRecords)
         Panel3.Controls.Add(pnlCalendar)
+        Panel3.Controls.Add(pnlAdd)
         Panel3.Location = New Point(243, 0)
         Panel3.Name = "Panel3"
         Panel3.Size = New Size(1370, 801)
@@ -317,7 +321,7 @@ Partial Class Form1
         ' Label17
         ' 
         Label17.AutoSize = True
-        Label17.Font = New Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label17.Font = New Font("Segoe UI Semibold", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label17.ForeColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
         Label17.Location = New Point(711, 77)
         Label17.Name = "Label17"
@@ -328,7 +332,7 @@ Partial Class Form1
         ' Label16
         ' 
         Label16.AutoSize = True
-        Label16.Font = New Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label16.Font = New Font("Segoe UI Semibold", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label16.ForeColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
         Label16.Location = New Point(53, 492)
         Label16.Name = "Label16"
@@ -339,7 +343,7 @@ Partial Class Form1
         ' Label15
         ' 
         Label15.AutoSize = True
-        Label15.Font = New Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label15.Font = New Font("Segoe UI Semibold", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label15.ForeColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
         Label15.Location = New Point(53, 77)
         Label15.Name = "Label15"
@@ -388,7 +392,7 @@ Partial Class Form1
         ' Label12
         ' 
         Label12.AutoSize = True
-        Label12.Font = New Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label12.Font = New Font("Segoe UI Semibold", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label12.ForeColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
         Label12.Location = New Point(53, 313)
         Label12.Name = "Label12"
@@ -488,10 +492,11 @@ Partial Class Form1
         CustomPanel2.BorderColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
         CustomPanel2.BorderWidth = 2
         CustomPanel2.Controls.Add(Label6)
+        CustomPanel2.Controls.Add(Label19)
         CustomPanel2.CornerRadius = 1
-        CustomPanel2.Location = New Point(8, 12)
+        CustomPanel2.Location = New Point(3, 21)
         CustomPanel2.Name = "CustomPanel2"
-        CustomPanel2.Size = New Size(1350, 777)
+        CustomPanel2.Size = New Size(1355, 749)
         CustomPanel2.TabIndex = 26
         ' 
         ' Label6
@@ -502,27 +507,60 @@ Partial Class Form1
         Label6.Size = New Size(0, 15)
         Label6.TabIndex = 27
         ' 
+        ' Label19
+        ' 
+        Label19.AutoSize = True
+        Label19.Font = New Font("Segoe UI Semibold", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label19.ForeColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
+        Label19.Location = New Point(53, 77)
+        Label19.Name = "Label19"
+        Label19.Size = New Size(155, 21)
+        Label19.TabIndex = 0
+        Label19.Text = "Delete Project / Job"
+        ' 
         ' pnlRecords
         ' 
-        pnlRecords.Controls.Add(Label8)
+        pnlRecords.Controls.Add(CustomPanel3)
         pnlRecords.Dock = DockStyle.Fill
         pnlRecords.Location = New Point(0, 0)
         pnlRecords.Name = "pnlRecords"
         pnlRecords.Size = New Size(1370, 801)
         pnlRecords.TabIndex = 0
         ' 
+        ' CustomPanel3
+        ' 
+        CustomPanel3.BorderColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
+        CustomPanel3.BorderWidth = 2
+        CustomPanel3.Controls.Add(Label7)
+        CustomPanel3.Controls.Add(Label8)
+        CustomPanel3.CornerRadius = 1
+        CustomPanel3.Location = New Point(3, 21)
+        CustomPanel3.Name = "CustomPanel3"
+        CustomPanel3.Size = New Size(1355, 749)
+        CustomPanel3.TabIndex = 27
+        ' 
+        ' Label7
+        ' 
+        Label7.AutoSize = True
+        Label7.Location = New Point(12, 724)
+        Label7.Name = "Label7"
+        Label7.Size = New Size(0, 15)
+        Label7.TabIndex = 27
+        ' 
         ' Label8
         ' 
         Label8.AutoSize = True
-        Label8.Location = New Point(614, 221)
+        Label8.Font = New Font("Segoe UI Semibold", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label8.ForeColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
+        Label8.Location = New Point(53, 77)
         Label8.Name = "Label8"
-        Label8.Size = New Size(143, 15)
-        Label8.TabIndex = 1
-        Label8.Text = "This is Record History Tab"
+        Label8.Size = New Size(155, 21)
+        Label8.TabIndex = 0
+        Label8.Text = "Delete Project / Job"
         ' 
         ' Form1
         ' 
-        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleDimensions = New SizeF(7.0F, 15.0F)
         AutoScaleMode = AutoScaleMode.Font
         AutoSize = True
         ClientSize = New Size(1613, 801)
@@ -545,7 +583,8 @@ Partial Class Form1
         CustomPanel2.ResumeLayout(False)
         CustomPanel2.PerformLayout()
         pnlRecords.ResumeLayout(False)
-        pnlRecords.PerformLayout()
+        CustomPanel3.ResumeLayout(False)
+        CustomPanel3.PerformLayout()
         ResumeLayout(False)
     End Sub
     Friend WithEvents Panel2 As Panel
@@ -564,7 +603,6 @@ Partial Class Form1
     Friend WithEvents pnlDelete As Panel
     Friend WithEvents pnlRecords As Panel
     Friend WithEvents pnlCalendar As Panel
-    Friend WithEvents Label8 As Label
     Friend WithEvents Panel1 As Panel
     Friend WithEvents Label4 As Label
     Friend WithEvents Label3 As Label
@@ -590,5 +628,9 @@ Partial Class Form1
     Friend WithEvents lblStatus As Label
     Friend WithEvents CustomPanel2 As CustomPanel
     Friend WithEvents Label6 As Label
+    Friend WithEvents Label19 As Label
+    Friend WithEvents CustomPanel3 As CustomPanel
+    Friend WithEvents Label7 As Label
+    Friend WithEvents Label8 As Label
 
 End Class
