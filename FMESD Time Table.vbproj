@@ -2,14 +2,17 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net8.0-windows10.0.26100.0</TargetFramework>
     <RootNamespace>FMESD_Time_Table</RootNamespace>
     <StartupObject>Sub Main</StartupObject>
     <UseWindowsForms>true</UseWindowsForms>
     <MyType>WindowsForms</MyType>
+    <ImportedNamespaces>fmesd_cl=False,System.Data=False,System.Drawing=False,System.Windows.Forms=False,Microsoft.VisualBasic=True,System=True,System.Collections=True,System.Collections.Generic=True,System.Diagnostics=True,System.Linq=True,System.Xml.Linq=True,System.Threading.Tasks=True,FMESD Time Table=True</ImportedNamespaces>
+    <SupportedOSPlatformVersion>7.0</SupportedOSPlatformVersion>
   </PropertyGroup>
 
   <ItemGroup>
+    <Import Include="fmesd_cl" />
     <Import Include="System.Data" />
     <Import Include="System.Drawing" />
     <Import Include="System.Windows.Forms" />
@@ -20,6 +23,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Reference Include="fmesd_cl">
+      <HintPath>..\..\..\Desktop\Class Library for FMESD System\fmesd_cl\bin\Debug\net8.0\fmesd_cl.dll</HintPath>
+    </Reference>
     <Reference Include="FMESD_Jobv1">
       <HintPath>..\FMESD_Jobv1\bin\Debug\net8.0\FMESD_Jobv1.dll</HintPath>
     </Reference>
