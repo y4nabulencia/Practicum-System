@@ -1,4 +1,5 @@
 ﻿Imports System.Runtime.Serialization
+Imports fmesd_cl
 
 Public Class JobForm
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
@@ -25,7 +26,7 @@ Public Class JobForm
             status = "Completed"
         End If
 
-        Dim newJob As New JobEntry With {
+        Dim newJob As New JobSystem.GetJob.JobEntry With {
                 .Title = txtTitle.Text,
                 .Description = txtDescription.Text,
                 .StartDate = DateTimePicker1.Value.Date,

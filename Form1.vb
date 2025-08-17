@@ -1,6 +1,5 @@
 ﻿Imports System.IO
 Imports Microsoft.NET.Secure '/- Secure dll
-Imports FMESD_Jobv1
 
 Public Class Form1
 
@@ -224,6 +223,11 @@ Public Class Form1
 
     Private resizeTimer As New Timer With {.Interval = 200}
 
+    Private Sub LoadJobCmb()
+        ComboBox2.Items.Clear()
+        ComboBox2.Items.AddRange(GetJobListItems().ToArray())
+    End Sub
+
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         SecurityManager.mIsSecure = False
@@ -251,7 +255,8 @@ Public Class Form1
         Label5.Text = SecurityManager.GetStatusText
         Me.Text = SecurityManager.GetFormTitle
 
-        GenerateCalendar(DateTime.Now)
+        GenerateCalendar(currentDate)
+        LoadJobCmb()
     End Sub
     Private Sub Tile_Click(sender As Object, e As EventArgs)
         Dim clickedPanel As Panel
@@ -413,12 +418,12 @@ Public Class Form1
             Dim result As DialogResult = MsgBox("You haven't pick color for this job, do you want to proceed?", MessageBoxButtons.YesNo + MessageBoxIcon.Question)
             If result = DialogResult.Yes Then
                 '/- call the addJob function from the DLL
-                GetJob.addJob(jobTitle, jobDescription, jobStart, jobEnd, colorHex, AddressOf GenerateCalendar)
+                JobSystem.GetJob.addJob(jobTitle, jobDescription, jobStart, jobEnd, colorHex, AddressOf GenerateCalendar)
             ElseIf result = DialogResult.No Then
                 '/- leave
             End If
         Else
-            GetJob.addJob(jobTitle, jobDescription, jobStart, jobEnd, colorHex, AddressOf GenerateCalendar)
+            JobSystem.GetJob.addJob(jobTitle, jobDescription, jobStart, jobEnd, colorHex, AddressOf GenerateCalendar)
         End If
     End Sub
 
@@ -451,5 +456,36 @@ Public Class Form1
         If ColorDialog1.ShowDialog = DialogResult.OK Then
             colorPicker.BackColor = ColorDialog1.Color
         End If
+    End Sub
+
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+        If ComboBox2.SelectedItem Is Nothing Then
+            MsgBox("Please select a job from the list to delete.", MsgBoxStyle.Exclamation + MsgBoxStyle.OkOnly, "FMESD Time Table System")
+            Return
+        End If
+
+        Dim selectedText As String = ComboBox2.SelectedItem.ToString()
+        Dim parts = selectedText.Split("|"c)
+
+        If parts.Length < 2 Then
+            MsgBox("Invalid selection format.", MsgBoxStyle.Exclamation + MsgBoxStyle.OkOnly, "FMESD Time Table System")
+            Return
+        End If
+
+        Dim title As String = parts(0).Trim()
+        Dim startDate As Date
+
+        If Not Date.TryParse(parts(1).Trim(), startDate) Then
+            MsgBox("Invalid date format.", MsgBoxStyle.Exclamation + MsgBoxStyle.OkOnly, "FMESD Time Table System")
+            Return
+        End If
+
+        JobManagerModule.DeleteJob(title, startDate)
+
+        MsgBox("Job deleted successfully", MsgBoxStyle.Information + MsgBoxStyle.OkOnly, "FMESD Time Table System")
+
+        LoadJobCmb()
+        ComboBox2.SelectedIndex = -1
+        GenerateCalendar(currentDate)
     End Sub
 End Class

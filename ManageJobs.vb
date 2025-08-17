@@ -2,7 +2,7 @@
 Imports System.Windows.Forms.VisualStyles.VisualStyleElement
 Imports Newtonsoft.Json
 Public Class ManageJobs
-    Private jobsList As List(Of JobEntry)
+    Private jobsList As List(Of JobSystem.GetJob.JobEntry)
 
     Private Sub ClearJobDetails()
         ComboBox1.SelectedIndex = -1
@@ -85,7 +85,7 @@ Public Class ManageJobs
     Private Sub LoadJobsCmb()
         If Not File.Exists("jobs.json") Then Exit Sub
 
-        jobsList = JsonConvert.DeserializeObject(Of List(Of JobEntry))(File.ReadAllText("jobs.json"))
+        jobsList = JsonConvert.DeserializeObject(Of List(Of JobSystem.GetJob.JobEntry))(File.ReadAllText("jobs.json"))
 
         ComboBox1.Items.Clear()
         For Each job In jobsList
@@ -100,7 +100,7 @@ Public Class ManageJobs
     Private Sub ComboBox1_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox1.SelectedIndexChanged
         If ComboBox1.SelectedIndex = -1 Then Exit Sub
 
-        Dim selectedJob As JobEntry = jobsList(ComboBox1.SelectedIndex)
+        Dim selectedJob As JobSystem.GetJob.JobEntry = jobsList(ComboBox1.SelectedIndex)
         Label9.Text = selectedJob.Title
         Label10.Text = selectedJob.StartDate.ToLongDateString()
         Label11.Text = selectedJob.EndDate.ToLongDateString()
@@ -189,7 +189,7 @@ Public Class ManageJobs
             Exit Sub
         End If
 
-        If UpdateJobDates(ComboBox1.SelectedIndex, dtp1.Value) Then
+        If JobManagerModule.UpdateJobStartDate(ComboBox1.SelectedIndex, dtp1.Value) Then
             ' Refresh ComboBox
             LoadJobsCmb()
             ClearJobDetails()
@@ -204,10 +204,10 @@ Public Class ManageJobs
         End If
 
         ' Save updated date
-        UpdateJobDates2(ComboBox1.SelectedIndex, dtp2.Value)
+        JobManagerModule.UpdateJobEndDate(ComboBox1.SelectedIndex, dtp2.Value)
 
         ' Reload jobs from file
-        Dim jobs As List(Of JobEntry) = JsonConvert.DeserializeObject(Of List(Of JobEntry))(File.ReadAllText("jobs.json"))
+        Dim jobs As List(Of JobSystem.GetJob.JobEntry) = JsonConvert.DeserializeObject(Of List(Of JobSystem.GetJob.JobEntry))(File.ReadAllText("jobs.json"))
         Dim updatedJob = jobs(ComboBox1.SelectedIndex)
 
         ' Refresh ComboBox

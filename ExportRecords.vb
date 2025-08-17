@@ -1,10 +1,11 @@
 ﻿Imports System.IO
 Imports Newtonsoft.Json
+Imports fmesd_cl
 
 Public Class ExportRecords
     Private Sub ExportRecords_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
-        Dim jobs As List(Of JobEntry) = LoadJobs()
+        Dim jobs As List(Of JobSystem.GetJob.JobEntry) = LoadJobs()
         Dim counter As Integer = 1
 
         For Each job In jobs
