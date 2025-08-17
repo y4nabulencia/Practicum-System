@@ -26,9 +26,6 @@
     <Reference Include="fmesd_cl">
       <HintPath>..\..\..\Desktop\Class Library for FMESD System\fmesd_cl\bin\Debug\net8.0\fmesd_cl.dll</HintPath>
     </Reference>
-    <Reference Include="FMESD_Jobv1">
-      <HintPath>..\FMESD_Jobv1\bin\Debug\net8.0\FMESD_Jobv1.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.NET.Secure">
       <HintPath>..\Microsoft.NET.Secure\bin\Debug\net8.0\Microsoft.NET.Secure.dll</HintPath>
     </Reference>
