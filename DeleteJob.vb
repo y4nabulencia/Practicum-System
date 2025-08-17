@@ -1,21 +1,11 @@
 ﻿Imports System.IO
 Imports System.Reflection
 Imports Newtonsoft.Json
+Imports FMESD_Jobv1
 Public Class DeleteJob
-    Private Sub LoadJobsCmb()
-        If Not File.Exists("jobs.json") Then Exit Sub
-
-        Dim jobs As List(Of JobEntry) = JsonConvert.DeserializeObject(Of List(Of JobEntry))(File.ReadAllText("jobs.json"))
-
-        ComboBox1.Items.Clear()
-
-        For Each job In jobs
-            ComboBox1.Items.Add($"{job.Title} | {job.StartDate:yyyy-MM-dd}")
-        Next
-    End Sub
 
     Private Sub DeleteJob_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        LoadJobsCmb()
+        FMESD_Jobv1.GetJobListItems()
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
@@ -38,7 +28,7 @@ Public Class DeleteJob
         JobManagerModule.DeleteJob(title, startDate)
 
         MsgBox("Job deleted successfully", MsgBoxStyle.Information + MsgBoxStyle.OkOnly, "FMESD Time Table System")
-        LoadJobsCmb()
+        FMESD_Jobv1.GetJobListItems()
         Form1.GenerateCalendar(Date.Now)
     End Sub
 End Class
