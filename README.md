@@ -1,7 +1,6 @@
 # FMESD Time Table
-### General Update as of 9-05-2025
+### :desktop_computer: Timetable System written in Visual Basic .NET 8 Core
 
-:desktop_computer: Timetable System written in Visual Basic .NET 8 Core
 > [!NOTE]
 > This project is close and private but not yet given to the intended subject.
 
