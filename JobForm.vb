@@ -3,11 +3,6 @@ Imports fmesd_cl
 
 Public Class JobForm
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-        'If String.IsNullOrWhiteSpace(txtTitle.Text) Then
-        '    MsgBox("Job Title is required.", MsgBoxStyle.Exclamation + MsgBoxStyle.OkOnly, "FMESD Time Table")
-        '    Return
-        'End If
-
         If DateTimePicker2.Value < DateTimePicker1.Value Or DateTimePicker1.Value > DateTimePicker2.Value Then
             MsgBox("From and To range should not be less than to each other.", MsgBoxStyle.Exclamation + MsgBoxStyle.OkOnly, "FMESD Time Table")
             Return
@@ -16,6 +11,7 @@ Public Class JobForm
         Dim startDate As Date = DateTimePicker1.Value
         Dim endDate As Date = DateTimePicker2.Value
         Dim currentDate As Date = DateTime.Now
+        Dim departmentid As String = LicenseManager.GetDepartmentIdFromRegistry()
 
         Dim status As String = ""
         If currentDate < startDate Then
@@ -26,27 +22,31 @@ Public Class JobForm
             status = "Completed"
         End If
 
-        Dim newJob As New JobSystem.GetJob.JobEntry With {
-                .Title = txtTitle.Text,
-                .Description = txtDescription.Text,
-                .StartDate = DateTimePicker1.Value.Date,
-                .EndDate = DateTimePicker2.Value.Date,
-                .BackColorHex = ColorTranslator.ToHtml(colorPicker.BackColor),
-                .Status = status
-                }
+        Dim newJob As New JobEntry With {
+            .Title = txtTitle.Text,
+            .Description = txtDescription.Text,
+            .StartDate = DateTimePicker1.Value.Date,
+            .EndDate = DateTimePicker2.Value.Date,
+            .BackColorHex = ColorTranslator.ToHtml(colorPicker.BackColor),
+            .Status = status,
+            .DepartmentId = departmentid
+        }
 
-        Dim jobs = LoadJobs()
+        Dim jobs = LoadJobs(departmentid)
         jobs.Add(newJob)
-        SaveJobs(jobs)
+        SaveJobs(jobs, Convert.ToInt32(departmentid))
+
 
         MsgBox("Job saved!", MsgBoxStyle.Information + MsgBoxStyle.OkOnly, "FMESD Time Table")
 
         Form1.GenerateCalendar(Date.Now)
 
-        Dim result As MsgBoxResult = MsgBox("You haven't set a custom color for this job, do you want to continue?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Job Custom Color")
         If colorPicker.BackColor = Color.Empty Then
-            '/- Bug in Yes option. SaveJobs(jobs) not working inside the if statement but the result variable for message box is working...
-            '/- proceed for tomorrow
+            Dim result As MsgBoxResult = MsgBox("You haven't set a custom color for this job, do you want to continue?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Job Custom Color")
+            If result = MsgBoxResult.Yes Then
+                SaveJobs(jobs, Convert.ToInt32(departmentid))
+
+            End If
         End If
     End Sub
 

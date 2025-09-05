@@ -1,17 +1,19 @@
 ﻿Public Class JobDetailWindow
 
-    Public Sub LoadJobsForDate(selectedDate As Date)
-        Dim jobs = JobManagerModule.LoadJobs().Where(Function(j) selectedDate >= j.StartDate AndAlso selectedDate <= j.EndDate).ToList()
+    Public Sub LoadJobsForDate(currentDate As Date)
+        Dim departmentid As String = LicenseManager.GetDepartmentIdFromRegistry()
+        Dim jobsToday As List(Of JobEntry) = LoadJobsForDateFromDb(currentDate, departmentid)
 
         FlowLayoutPanel1.Controls.Clear()
 
-        If jobs.Any() Then
-            For Each job In jobs
+        If jobsToday.Any() Then
+            For Each job In jobsToday
+                Dim status As String = job.Status
 
                 Dim statusForeColor As Color
                 Dim statusBackColor As Color
 
-                Select Case job.Status
+                Select Case status
                     Case "Upcoming"
                         statusForeColor = Color.White
                         statusBackColor = Color.Red
@@ -26,12 +28,10 @@
                         statusBackColor = Color.Blue
                 End Select
 
-
-                '/- job panel container
                 Dim panelWidth As Integer = FlowLayoutPanel1.Width - 25
                 Dim jobPanel As New Panel With {
                     .Width = panelWidth,
-                    .AutoSize = False, ' fixed width
+                    .AutoSize = False,
                     .BackColor = Color.LightBlue,
                     .Margin = New Padding(5),
                     .Padding = New Padding(5)
@@ -41,21 +41,19 @@
                 Dim valueMaxWidth As Integer = panelWidth - labelWidth - 35
                 Dim currentY As Integer = 10
 
-                '/- title label
                 Dim lblTitle As New Label With {
                     .Text = job.Title,
-                    .Font = New Font("Segoe UI", 10, FontStyle.Bold),
+                    .Font = New Font("Aptos Display", 20, FontStyle.Bold),
                     .AutoSize = True,
                     .Location = New Point(10, currentY)
                 }
                 jobPanel.Controls.Add(lblTitle)
                 currentY += lblTitle.Height + 40
 
-                '/- function to add a row of label + value
                 Dim addRow = Sub(labelText As String, valueText As String, foreColor As Color)
                                  Dim lbl As New Label With {
                                      .Text = labelText,
-                                     .Font = New Font("Segoe UI", 9, FontStyle.Bold),
+                                     .Font = New Font("Aptos Display", 11, FontStyle.Bold),
                                      .AutoSize = False,
                                      .Width = labelWidth,
                                      .Location = New Point(10, currentY)
@@ -64,30 +62,28 @@
 
                                  Dim val As New Label With {
                                      .Text = valueText,
-                                     .Font = New Font("Segoe UI", 9, FontStyle.Regular),
+                                     .Font = New Font("Aptos Display", 11, FontStyle.Regular),
                                      .AutoSize = False,
                                      .MaximumSize = New Size(valueMaxWidth, 0),
                                      .Width = valueMaxWidth,
                                      .Location = New Point(lbl.Right, currentY),
                                      .ForeColor = foreColor
                                  }
-                                 val.AutoSize = True ' allow wrapping
+                                 val.AutoSize = True
                                  jobPanel.Controls.Add(val)
 
                                  currentY += val.Height + 20
                              End Sub
 
-                '/- add rows
                 addRow("From:", job.StartDate.ToLongDateString(), Color.Black)
-                addRow("To:", job.EndDate.ToLongDateString(), Color.Black)
+                addRow("To:", job.EndDate.ToLongDateString() + " (Expected due)", Color.Black)
                 addRow("Description:", job.Description, Color.Black)
-                addRow("Status:", job.Status, statusForeColor)
+                addRow("Status:", status.ToUpper(), statusForeColor)
 
                 Dim lastLabel As Label = CType(jobPanel.Controls(jobPanel.Controls.Count - 1), Label)
                 lastLabel.BackColor = statusBackColor
                 lastLabel.Padding = New Padding(3)
 
-                '/- auto adjust height if all the controls are added
                 Dim maxBottom As Integer = 0
                 For Each ctrl As Control In jobPanel.Controls
                     If ctrl.Bottom > maxBottom Then maxBottom = ctrl.Bottom
@@ -101,9 +97,10 @@
         Else
             Label1.Text = "May project ba? syempre wala. Hindi ka pa naglalagay ng project dito eh :v"
             Label1.Font = New Font("Segoe UI", 9, FontStyle.Italic)
-            Me.Text = "Job(s) registered on: " & selectedDate.ToLongDateString
+            Me.Text = "Job(s) registered on: " & currentDate.ToLongDateString
         End If
     End Sub
+
     Private Sub FlowLayoutPanel1_Resize(sender As Object, e As EventArgs) Handles FlowLayoutPanel1.Resize
         For Each ctrl As Control In FlowLayoutPanel1.Controls
             ctrl.Width = FlowLayoutPanel1.ClientSize.Width - 10

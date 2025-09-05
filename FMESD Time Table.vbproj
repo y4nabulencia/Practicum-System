@@ -2,9 +2,9 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows10.0.26100.0</TargetFramework>
+    <TargetFramework>net8.0-windows</TargetFramework>
     <RootNamespace>FMESD_Time_Table</RootNamespace>
-    <StartupObject>Sub Main</StartupObject>
+    <StartupObject>FMESD_Time_Table.My.MyApplication</StartupObject>
     <UseWindowsForms>true</UseWindowsForms>
     <MyType>WindowsForms</MyType>
     <ImportedNamespaces>fmesd_cl=False,System.Data=False,System.Drawing=False,System.Windows.Forms=False,Microsoft.VisualBasic=True,System=True,System.Collections=True,System.Collections.Generic=True,System.Diagnostics=True,System.Linq=True,System.Xml.Linq=True,System.Threading.Tasks=True,FMESD Time Table=True</ImportedNamespaces>
@@ -19,15 +19,23 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="Microsoft.Office.Interop.Excel" Version="15.0.4795.1001" />
+    <PackageReference Include="MySql.Data" Version="9.4.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="System.Management" Version="9.0.8" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="9.0.8" />
   </ItemGroup>
 
   <ItemGroup>
     <Reference Include="fmesd_cl">
       <HintPath>..\..\..\Desktop\Class Library for FMESD System\fmesd_cl\bin\Debug\net8.0\fmesd_cl.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.NET.Secure">
-      <HintPath>..\Microsoft.NET.Secure\bin\Debug\net8.0\Microsoft.NET.Secure.dll</HintPath>
+    <Reference Include="fmesd_license">
+      <HintPath>..\fmesd_license\bin\Debug\net8.0-windows\fmesd_license.dll</HintPath>
+    </Reference>
+    <Reference Include="LicenseLib">
+      <HintPath>..\LicenseLib\bin\Debug\net8.0\LicenseLib.dll</HintPath>
     </Reference>
   </ItemGroup>
 
