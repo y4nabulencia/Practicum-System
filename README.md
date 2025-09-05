@@ -9,8 +9,10 @@
 :arrow_right: Adding Job/Project\
 :arrow_right: Deletion of Job/Project\
 :arrow_right: Managing(or editing) of Job/Project\
-:arrow_right: Summary or History of all Job/Project created within the system.\
+:arrow_right: Summary or History of all Job/Project created within the system.
+
+<br>
 
 ## Programming Languages used
 :arrow_right: Visual Basic .NET (8.0 Core base)\
-:arrow_right: MySQL\
+:arrow_right: MySQL
