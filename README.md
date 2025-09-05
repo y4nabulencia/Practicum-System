@@ -1,8 +1,10 @@
 # FMESD Time Table
 ### :desktop_computer: Timetable System written in Visual Basic .NET 8 Core
 
+<br>
+
 > [!NOTE]
-> This project is close and private but not yet given to the intended subject.
+> THIS PROJECT IS PRIVATE, ANY INTEREST WILL BE DISREGARDED.
 
 <br>
 
