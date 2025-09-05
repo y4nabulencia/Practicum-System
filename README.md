@@ -1,4 +1,4 @@
-# FMESD Time Table
+# TIMETABLE SYSTEM V1.4
 ### :desktop_computer: Timetable System written in Visual Basic .NET 8 Core
 
 <br>
