@@ -1,4 +1,4 @@
-﻿# Timetable System v1.5 rev1
+﻿# Timetable System v1.4
 ### :desktop_computer: Timetable Management System built with Visual Basic .NET 8 Core
 
 ---
@@ -35,6 +35,49 @@
 
 > [!NOTE]  
 > This project is **private**. Any external requests, contributions, or inquiries regarding source access will not be considered.  
+
+---
+
+## ✅ Development Progress Checklist
+
+- [x] Design GUI for Calendar and other controls  
+- [x] Create Module for SaveJob, LoadJobs, and DeleteJob functions  
+- [x] Create `JobEntry` including Title, Description, StartDate, EndDate, and BackColorHex  
+- [x] Implement restrictions and error catching across the project  
+- [x] Auto-Generation of Calendar in Main Menu  
+- [x] Month navigation (Buttons & Hotkeys)  
+- [x] Generate max date options dynamically in dropdown menus  
+- [x] Display currently browsing month  
+- [x] Create panel for Add Project  
+- [x] Move Add Project panel to a separate form  
+- [x] Create Delete Job form with GUI  
+- [x] Link Delete button to module function  
+- [x] Add borders for job titles in calendar tiles  
+- [x] Tile click handler to show detailed job info  
+- [x] Add Hex Color property to JobEntry  
+- [x] Update Save Job module for Hex Color | *Aug 6, 2025*  
+- [x] Update Add Job form for Hex Color | *Aug 6, 2025*  
+- [x] Add color picker in Add Job form | *Aug 6, 2025*  
+- [x] Add warning if no custom color is selected | *Aug 6, 2025*  
+- [x] Add job status property to JobEntry | *Aug 7, 2025*  
+- [x - optional Display status in tile | *Aug 7, 2025*  
+- [x] Create detailed description window (replacing MessageBox) | *Aug 7, 2025*  
+- [x] Show job status in detailed description window | *Aug 7, 2025*  
+- [x] Status tracking for jobs (done, overdue, upcoming) | *Aug 8, 2025*  
+- [x] Fix job status not updating properly | *Aug 8, 2025*  
+- [x] Add Project Management (edit name, dates, status, description) | *Aug 8, 2025*  
+- [x] Update Manage Projects GUI with editable fields  
+- [x] Save changes from Manage Projects form  
+- [x] Fix Add Job bug: status “Upcoming” incorrectly shown as “Pending”  
+- [x] Fix word wrapping issue in `JobDetailWindow` description  
+- [x] Fix Add Project bug: warning for missing color still appears after successful job registration  
+- [x] Implement Bootstrap-style table for Project Records summary  
+- [x] Revise Dashboard GUI for better visuals  
+- [x] Integrate Add Job, Delete Job, Manage Job, and Records forms | *Day 14*  
+- [x] Revise Delete Job page to display essential details before confirmation  
+- [x] Add export to Excel for records | *Day 18*  
+- [x] Create Login Page (*optional*)
+- [x] recent changes and continues progress...
 
 ---
 
