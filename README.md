@@ -1,7 +1,24 @@
-# Timetable System v1.4
+﻿# Timetable System v1.4
 ### :desktop_computer: Timetable System written in Visual Basic .NET 8 Core
 
 <br>
+
+## 📌 Updates & Changelog
+
+### [v1.5.1] - 2025-09-12
+#### 🔥 New Features
+- Added **7-day trial system** stored in registry with encrypted `InstallDate`.
+- Implemented **tamper detection** using SHA256 hash on trial data.
+
+#### 🛠 Improvements
+- Registry values (license, department, HWID, user session) are now encrypted using `ProtectedData`.
+- Trial validation is **skipped if a license key is applied**.
+- Improved error handling when registry keys are missing or corrupted.
+
+#### 🐛 Fixes
+- Fixed issue where trial data was not being saved on first run.
+- Fixed false tamper detection when registry trial values were absent.
+
 
 > [!NOTE]
 > THIS PROJECT IS PRIVATE, ANY INTEREST WILL BE DISREGARDED.
