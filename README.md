@@ -1,39 +1,52 @@
 ﻿# Timetable System v1.4
-### :desktop_computer: Timetable System written in Visual Basic .NET 8 Core
+### :desktop_computer: Timetable Management System built with Visual Basic .NET 8 Core
 
-<br>
+---
 
 ## 📌 Updates & Changelog
 
 ### [v1.5.1] - 2025-09-12
 #### 🔥 New Features
-- Added **7-day trial system** stored in registry with encrypted `InstallDate`.
-- Implemented **tamper detection** using SHA256 hash on trial data.
+- **7-Day Trial System**  
+  A secure trial mode has been introduced, allowing first-time users to evaluate the system for 7 days.  
+  The installation date is stored in the registry with encryption for better integrity and reliability.  
+
+- **Tamper Detection**  
+  A SHA256 hashing mechanism now validates stored trial data. Any unauthorized modification to registry values will invalidate the trial and block system usage.
 
 #### 🛠 Improvements
-- Registry values (license, department, HWID, user session) are now encrypted using `ProtectedData`.
-- Trial validation is **skipped if a license key is applied**.
-- Improved error handling when registry keys are missing or corrupted.
+- **Registry Data Protection**  
+  All sensitive registry values, including license information, department settings, hardware IDs, and user sessions, are now encrypted using `ProtectedData` for enhanced security.  
+
+- **License Key Priority**  
+  Trial validation is automatically bypassed once a valid license key is registered, ensuring seamless transitions from trial to full version.  
+
+- **Resilient Error Handling**  
+  Improved handling of missing, corrupted, or incomplete registry values to reduce startup failures and false tampering alerts.  
 
 #### 🐛 Fixes
-- Fixed issue where trial data was not being saved on first run.
-- Fixed false tamper detection when registry trial values were absent.
+- **First-Run Trial Creation**  
+  Resolved an issue where trial data was not properly initialized in the registry on the first execution of the system.  
 
+- **False Tamper Alerts**  
+  Fixed a bug where missing registry trial entries incorrectly triggered tampering warnings.  
 
-> [!NOTE]
-> THIS PROJECT IS PRIVATE, ANY INTEREST WILL BE DISREGARDED.
+---
 
-<br>
+> [!NOTE]  
+> This project is **private**. Any external requests, contributions, or inquiries regarding source access will not be considered.  
 
-:question: WHAT FEATURES INCLUDED WITH THE SYSTEM\
-:arrow_right: Auto Generated Calendar\
-:arrow_right: Adding Job/Project\
-:arrow_right: Deletion of Job/Project\
-:arrow_right: Managing(or editing) of Job/Project\
-:arrow_right: Summary or History of all Job/Project created within the system.
+---
 
-<br>
+## :question: Features Overview
+The Timetable System provides an efficient way to organize, manage, and track projects or jobs through a user-friendly calendar-based interface.
 
-## Programming Languages used
-:arrow_right: Visual Basic .NET (8.0 Core base)\
-:arrow_right: MySQL
+- :arrow_right: **Auto-Generated Calendar** – Automatically creates monthly and daily schedules.  
+- :arrow_right: **Job/Project Management** – Add, edit, or delete jobs with ease.  
+- :arrow_right: **History & Summary** – Keep track of all created jobs for monitoring and reporting.  
+
+---
+
+## 🛠️ Tech Stack
+- :arrow_right: **Visual Basic .NET 8.0 Core** – Primary application logic and UI.  
+- :arrow_right: **MySQL** – Database for storing job entries, department data, and system records.  
