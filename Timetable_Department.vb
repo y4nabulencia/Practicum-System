@@ -5,7 +5,6 @@ Public Class Timetable_Department
     Public Property SelectedDepartment As String
     Public Property SelectedDepartmentId As String
 
-    ' dictionary for department names and respective ids
     Private ReadOnly departments As New Dictionary(Of String, String) From {
         {"FMESD", "2101"},
         {"Property", "2102"},
@@ -48,8 +47,7 @@ Public Class Timetable_Department
                 SelectedDepartment = selectedDeptName
                 SelectedDepartmentId = departments(selectedDeptName)
 
-                LicenseManager.SaveDepartmentToRegistry(SelectedDepartment)
-                LicenseManager.SaveDepartmentIdToRegistry(SelectedDepartmentId)
+                LicenseManager.SaveLicenseData("", SelectedDepartment, SelectedDepartmentId)
 
                 Me.DialogResult = DialogResult.OK
                 MessageBox.Show(SelectedDepartment & " is successfully assigned.", SelectedDepartment & " Timetable System", MessageBoxButtons.OK, MessageBoxIcon.Information)

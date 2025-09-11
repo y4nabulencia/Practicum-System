@@ -28,7 +28,6 @@ Partial Class Form1
         Dim DataGridViewCellStyle3 As DataGridViewCellStyle = New DataGridViewCellStyle()
         Dim DataGridViewCellStyle4 As DataGridViewCellStyle = New DataGridViewCellStyle()
         Panel2 = New Panel()
-        LinkLabel6 = New LinkLabel()
         Panel1 = New Panel()
         Label4 = New Label()
         Label3 = New Label()
@@ -84,6 +83,8 @@ Partial Class Form1
         ComboBox2 = New ComboBox()
         pnlManage = New Panel()
         Panel4 = New Panel()
+        cbDesc = New CheckBox()
+        lblDesc = New LinkLabel()
         cmbBoxFlag = New ComboBox()
         LinkLabel4 = New LinkLabel()
         LinkLabel3 = New LinkLabel()
@@ -100,7 +101,7 @@ Partial Class Form1
         lblEndTo = New CheckBox()
         LineSeparator6 = New LineSeparator()
         lblFlagTo = New CheckBox()
-        RichTextBox1 = New RichTextBox()
+        txtDesc = New RichTextBox()
         Label24 = New Label()
         Label25 = New Label()
         Label26 = New Label()
@@ -136,6 +137,8 @@ Partial Class Form1
         ToolStripStatusLabel4 = New ToolStripStatusLabel()
         ToolStripStatusLabel5 = New ToolStripStatusLabel()
         ToolStripStatusLabel6 = New ToolStripStatusLabel()
+        ToolStripStatusLabel7 = New ToolStripStatusLabel()
+        ToolStripStatusLabel8 = New ToolStripStatusLabel()
         Panel2.SuspendLayout()
         Panel1.SuspendLayout()
         Panel3.SuspendLayout()
@@ -154,7 +157,6 @@ Partial Class Form1
         ' Panel2
         ' 
         Panel2.BackColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
-        Panel2.Controls.Add(LinkLabel6)
         Panel2.Controls.Add(Panel1)
         Panel2.Controls.Add(LineSeparator2)
         Panel2.Controls.Add(BorderlessButton4)
@@ -172,18 +174,6 @@ Partial Class Form1
         Panel2.Name = "Panel2"
         Panel2.Size = New Size(237, 801)
         Panel2.TabIndex = 1
-        ' 
-        ' LinkLabel6
-        ' 
-        LinkLabel6.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
-        LinkLabel6.AutoSize = True
-        LinkLabel6.LinkColor = Color.White
-        LinkLabel6.Location = New Point(153, 777)
-        LinkLabel6.Name = "LinkLabel6"
-        LinkLabel6.Size = New Size(50, 15)
-        LinkLabel6.TabIndex = 0
-        LinkLabel6.TabStop = True
-        LinkLabel6.Text = "Activate"
         ' 
         ' Panel1
         ' 
@@ -306,7 +296,7 @@ Partial Class Form1
         Label5.Name = "Label5"
         Label5.Size = New Size(61, 15)
         Label5.TabIndex = 10
-        Label5.Text = "Version 1.3"
+        Label5.Text = "Version 1.5"
         ' 
         ' lblMonth
         ' 
@@ -816,6 +806,8 @@ Partial Class Form1
         ' 
         Panel4.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
         Panel4.BorderStyle = BorderStyle.FixedSingle
+        Panel4.Controls.Add(cbDesc)
+        Panel4.Controls.Add(lblDesc)
         Panel4.Controls.Add(cmbBoxFlag)
         Panel4.Controls.Add(LinkLabel4)
         Panel4.Controls.Add(LinkLabel3)
@@ -832,7 +824,7 @@ Partial Class Form1
         Panel4.Controls.Add(lblEndTo)
         Panel4.Controls.Add(LineSeparator6)
         Panel4.Controls.Add(lblFlagTo)
-        Panel4.Controls.Add(RichTextBox1)
+        Panel4.Controls.Add(txtDesc)
         Panel4.Controls.Add(Label24)
         Panel4.Controls.Add(Label25)
         Panel4.Controls.Add(Label26)
@@ -849,6 +841,31 @@ Partial Class Form1
         Panel4.Name = "Panel4"
         Panel4.Size = New Size(1264, 475)
         Panel4.TabIndex = 30
+        ' 
+        ' cbDesc
+        ' 
+        cbDesc.AutoSize = True
+        cbDesc.Font = New Font("Aptos Display", 12F)
+        cbDesc.Location = New Point(1114, 359)
+        cbDesc.Name = "cbDesc"
+        cbDesc.Size = New Size(15, 14)
+        cbDesc.TabIndex = 33
+        cbDesc.UseVisualStyleBackColor = True
+        cbDesc.Visible = False
+        ' 
+        ' lblDesc
+        ' 
+        lblDesc.AutoSize = True
+        lblDesc.Enabled = False
+        lblDesc.Font = New Font("Aptos Display", 12F)
+        lblDesc.LinkBehavior = LinkBehavior.NeverUnderline
+        lblDesc.Location = New Point(1132, 354)
+        lblDesc.Name = "lblDesc"
+        lblDesc.Size = New Size(61, 20)
+        lblDesc.TabIndex = 32
+        lblDesc.TabStop = True
+        lblDesc.Text = "Confirm"
+        lblDesc.Visible = False
         ' 
         ' cmbBoxFlag
         ' 
@@ -867,48 +884,52 @@ Partial Class Form1
         LinkLabel4.AutoSize = True
         LinkLabel4.Enabled = False
         LinkLabel4.Font = New Font("Aptos Display", 12F)
+        LinkLabel4.LinkBehavior = LinkBehavior.NeverUnderline
         LinkLabel4.Location = New Point(1127, 238)
         LinkLabel4.Name = "LinkLabel4"
-        LinkLabel4.Size = New Size(41, 20)
+        LinkLabel4.Size = New Size(61, 20)
         LinkLabel4.TabIndex = 30
         LinkLabel4.TabStop = True
-        LinkLabel4.Text = "Save"
+        LinkLabel4.Text = "Confirm"
         ' 
         ' LinkLabel3
         ' 
         LinkLabel3.AutoSize = True
         LinkLabel3.Enabled = False
         LinkLabel3.Font = New Font("Aptos Display", 12F)
+        LinkLabel3.LinkBehavior = LinkBehavior.NeverUnderline
         LinkLabel3.Location = New Point(1127, 194)
         LinkLabel3.Name = "LinkLabel3"
-        LinkLabel3.Size = New Size(41, 20)
+        LinkLabel3.Size = New Size(61, 20)
         LinkLabel3.TabIndex = 29
         LinkLabel3.TabStop = True
-        LinkLabel3.Text = "Save"
+        LinkLabel3.Text = "Confirm"
         ' 
         ' LinkLabel2
         ' 
         LinkLabel2.AutoSize = True
         LinkLabel2.Enabled = False
         LinkLabel2.Font = New Font("Aptos Display", 12F)
+        LinkLabel2.LinkBehavior = LinkBehavior.NeverUnderline
         LinkLabel2.Location = New Point(1127, 147)
         LinkLabel2.Name = "LinkLabel2"
-        LinkLabel2.Size = New Size(41, 20)
+        LinkLabel2.Size = New Size(61, 20)
         LinkLabel2.TabIndex = 28
         LinkLabel2.TabStop = True
-        LinkLabel2.Text = "Save"
+        LinkLabel2.Text = "Confirm"
         ' 
         ' LinkLabel1
         ' 
         LinkLabel1.AutoSize = True
         LinkLabel1.Enabled = False
         LinkLabel1.Font = New Font("Aptos Display", 12F)
+        LinkLabel1.LinkBehavior = LinkBehavior.NeverUnderline
         LinkLabel1.Location = New Point(1127, 105)
         LinkLabel1.Name = "LinkLabel1"
-        LinkLabel1.Size = New Size(41, 20)
+        LinkLabel1.Size = New Size(61, 20)
         LinkLabel1.TabIndex = 27
         LinkLabel1.TabStop = True
-        LinkLabel1.Text = "Save"
+        LinkLabel1.Text = "Confirm"
         ' 
         ' dtp2
         ' 
@@ -1025,16 +1046,16 @@ Partial Class Form1
         lblFlagTo.Text = "Edit flag to"
         lblFlagTo.UseVisualStyleBackColor = True
         ' 
-        ' RichTextBox1
+        ' txtDesc
         ' 
-        RichTextBox1.BorderStyle = BorderStyle.None
-        RichTextBox1.Font = New Font("Aptos Display", 12F)
-        RichTextBox1.Location = New Point(239, 281)
-        RichTextBox1.Name = "RichTextBox1"
-        RichTextBox1.ReadOnly = True
-        RichTextBox1.Size = New Size(956, 167)
-        RichTextBox1.TabIndex = 12
-        RichTextBox1.Text = ""
+        txtDesc.BorderStyle = BorderStyle.None
+        txtDesc.Enabled = False
+        txtDesc.Font = New Font("Aptos Display", 12F)
+        txtDesc.Location = New Point(239, 281)
+        txtDesc.Name = "txtDesc"
+        txtDesc.Size = New Size(867, 167)
+        txtDesc.TabIndex = 12
+        txtDesc.Text = ""
         ' 
         ' Label24
         ' 
@@ -1341,55 +1362,70 @@ Partial Class Form1
         ' 
         ' StatusStrip1
         ' 
-        StatusStrip1.Items.AddRange(New ToolStripItem() {ToolStripStatusLabel1, ToolStripStatusLabel2, ToolStripStatusLabel3, ToolStripStatusLabel4, ToolStripStatusLabel5, ToolStripStatusLabel6})
-        StatusStrip1.Location = New Point(237, 778)
+        StatusStrip1.Items.AddRange(New ToolStripItem() {ToolStripStatusLabel1, ToolStripStatusLabel2, ToolStripStatusLabel3, ToolStripStatusLabel4, ToolStripStatusLabel5, ToolStripStatusLabel6, ToolStripStatusLabel7, ToolStripStatusLabel8})
+        StatusStrip1.Location = New Point(237, 779)
         StatusStrip1.Name = "StatusStrip1"
-        StatusStrip1.Size = New Size(1376, 23)
+        StatusStrip1.Size = New Size(1376, 22)
         StatusStrip1.TabIndex = 3
         StatusStrip1.Text = "StatusStrip1"
         ' 
         ' ToolStripStatusLabel1
         ' 
         ToolStripStatusLabel1.Enabled = False
-        ToolStripStatusLabel1.Font = New Font("Aptos Display", 10F)
+        ToolStripStatusLabel1.Font = New Font("Segoe UI", 9F)
         ToolStripStatusLabel1.Name = "ToolStripStatusLabel1"
-        ToolStripStatusLabel1.Size = New Size(84, 18)
+        ToolStripStatusLabel1.Size = New Size(79, 17)
         ToolStripStatusLabel1.Text = "Registered to:"
         ' 
         ' ToolStripStatusLabel2
         ' 
         ToolStripStatusLabel2.Enabled = False
         ToolStripStatusLabel2.Name = "ToolStripStatusLabel2"
-        ToolStripStatusLabel2.Size = New Size(73, 18)
+        ToolStripStatusLabel2.Size = New Size(73, 17)
         ToolStripStatusLabel2.Text = "<unknown>"
         ' 
         ' ToolStripStatusLabel3
         ' 
         ToolStripStatusLabel3.Enabled = False
         ToolStripStatusLabel3.Name = "ToolStripStatusLabel3"
-        ToolStripStatusLabel3.Size = New Size(118, 18)
+        ToolStripStatusLabel3.Size = New Size(118, 17)
         ToolStripStatusLabel3.Text = "Product Department:"
         ' 
         ' ToolStripStatusLabel4
         ' 
         ToolStripStatusLabel4.Enabled = False
         ToolStripStatusLabel4.Name = "ToolStripStatusLabel4"
-        ToolStripStatusLabel4.Size = New Size(120, 18)
+        ToolStripStatusLabel4.Size = New Size(120, 17)
         ToolStripStatusLabel4.Text = "ToolStripStatusLabel4"
         ' 
         ' ToolStripStatusLabel5
         ' 
         ToolStripStatusLabel5.Enabled = False
         ToolStripStatusLabel5.Name = "ToolStripStatusLabel5"
-        ToolStripStatusLabel5.Size = New Size(132, 18)
+        ToolStripStatusLabel5.Size = New Size(132, 17)
         ToolStripStatusLabel5.Text = "Product Department ID:"
         ' 
         ' ToolStripStatusLabel6
         ' 
         ToolStripStatusLabel6.Enabled = False
         ToolStripStatusLabel6.Name = "ToolStripStatusLabel6"
-        ToolStripStatusLabel6.Size = New Size(120, 18)
+        ToolStripStatusLabel6.Size = New Size(120, 17)
         ToolStripStatusLabel6.Text = "ToolStripStatusLabel6"
+        ' 
+        ' ToolStripStatusLabel7
+        ' 
+        ToolStripStatusLabel7.Enabled = False
+        ToolStripStatusLabel7.Name = "ToolStripStatusLabel7"
+        ToolStripStatusLabel7.Size = New Size(628, 17)
+        ToolStripStatusLabel7.Spring = True
+        ToolStripStatusLabel7.TextAlign = ContentAlignment.MiddleRight
+        ' 
+        ' ToolStripStatusLabel8
+        ' 
+        ToolStripStatusLabel8.IsLink = True
+        ToolStripStatusLabel8.Name = "ToolStripStatusLabel8"
+        ToolStripStatusLabel8.Size = New Size(91, 17)
+        ToolStripStatusLabel8.Text = "Register License"
         ' 
         ' Form1
         ' 
@@ -1492,7 +1528,7 @@ Partial Class Form1
     Friend WithEvents lblEndTo As CheckBox
     Friend WithEvents LineSeparator6 As LineSeparator
     Friend WithEvents lblFlagTo As CheckBox
-    Friend WithEvents RichTextBox1 As RichTextBox
+    Friend WithEvents txtDesc As RichTextBox
     Friend WithEvents Label24 As Label
     Friend WithEvents Label25 As Label
     Friend WithEvents Label26 As Label
@@ -1530,7 +1566,6 @@ Partial Class Form1
     Friend WithEvents LinkLabel5 As LinkLabel
     Friend WithEvents Label7 As Label
     Friend WithEvents Label43 As Label
-    Friend WithEvents LinkLabel6 As LinkLabel
     Friend WithEvents Label4 As Label
     Friend WithEvents lblLoading As Label
     Friend WithEvents StatusStrip1 As StatusStrip
@@ -1540,5 +1575,9 @@ Partial Class Form1
     Friend WithEvents ToolStripStatusLabel4 As ToolStripStatusLabel
     Friend WithEvents ToolStripStatusLabel5 As ToolStripStatusLabel
     Friend WithEvents ToolStripStatusLabel6 As ToolStripStatusLabel
+    Friend WithEvents lblDesc As LinkLabel
+    Friend WithEvents cbDesc As CheckBox
+    Friend WithEvents ToolStripStatusLabel7 As ToolStripStatusLabel
+    Friend WithEvents ToolStripStatusLabel8 As ToolStripStatusLabel
 
 End Class

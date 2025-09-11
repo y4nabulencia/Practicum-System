@@ -1,9 +1,12 @@
-﻿Imports MySql.Data.MySqlClient
+﻿Public Class Form1
 
-Public Class Form1
+    Public isSignOut As Boolean = False
+    Public isRestarting As Boolean = False
+
     Private jobsCache As List(Of JobEntry)
-
-    Private _departmentId As String = Nothing
+    Public _departmentId As String
+    Public _departmentName As String
+    Public _username As String = LicenseManager.GetUsernameFromRegistry()
 
     Private currentDate As DateTime = DateTime.Today
     Private selectedDate As Date = Date.MinValue
@@ -11,13 +14,53 @@ Public Class Form1
 
     Public isNotActivated As Boolean = False
 
+    ' 🔹 Centralized restart logic
+    Public Shared Sub RestartApp()
+        LicenseManager.ClearUserSession()
+        Application.Restart()
+        Environment.Exit(0)
+    End Sub
+
+    Private Sub Form1_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
+        ' If restarting, skip confirmation
+        If isRestarting Then
+            Return
+        End If
+
+        ' Normal close → confirm sign-out
+        If Not isSignOut Then
+            e.Cancel = True
+            Dim result As DialogResult = MessageBox.Show(
+                "Do you really want to sign out?",
+                "Sign out session",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            )
+
+            If result = DialogResult.Yes Then
+                isSignOut = True
+                isRestarting = True
+
+                ' 🔹 Use the shared restart method
+                RestartApp()
+            End If
+        End If
+    End Sub
     Private Function LoadJobs() As List(Of JobEntry)
         If String.IsNullOrWhiteSpace(_departmentId) Then
             _departmentId = LicenseManager.GetDepartmentIdFromRegistry()
-        End If
-        Return JobManagerModule.LoadJobs(_departmentId)
-    End Function
 
+            If String.IsNullOrWhiteSpace(_departmentId) Then
+                MessageBox.Show("Department ID could not be loaded. Please re-assign your department or contact support.",
+                            "Data Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                Application.Exit()
+                Return New List(Of JobEntry)()
+            End If
+        End If
+
+        Dim deptId As Integer = Convert.ToInt32(_departmentId)
+        Return JobManagerModule.LoadJobs(deptId)
+    End Function
     Private Async Function LoadJobsAsync() As Task(Of List(Of JobEntry))
         Return Await Task.Run(Function()
                                   Dim jobs = LoadJobs()
@@ -28,6 +71,16 @@ Public Class Form1
                                   Return jobs
                               End Function)
     End Function
+    Private Function GetContrastColor(bg As Color) As Color
+        Dim brightness As Double = (0.299 * bg.R + 0.587 * bg.G + 0.114 * bg.B)
+
+        If brightness < 128 Then
+            Return Color.White
+        Else
+            Return Color.Black
+        End If
+    End Function
+
 
     Public Sub Form1_Resize(sender As Object, e As EventArgs) Handles Me.Resize
         GenerateCalendar(currentDate)
@@ -185,11 +238,12 @@ Public Class Form1
                         .Font = New Font("Aptos Display", 9.5, FontStyle.Regular),
                         .Margin = New Padding(0, 0, 0, 2),
                         .BackColor = backColor,
-                        .ForeColor = Color.FromArgb(31, 31, 31),
+                        .ForeColor = GetContrastColor(backColor),
                         .BorderStyle = BorderStyle.FixedSingle,
                         .TextAlign = ContentAlignment.MiddleLeft,
                         .Tag = currentDate
                     }
+
 
                     jobLabel.Height = TextRenderer.MeasureText(jobLabel.Text, jobLabel.Font, jobLabel.MaximumSize).Height + 6
                     jobLabel.Width = jobsContainer.Width - 10
@@ -243,7 +297,6 @@ Public Class Form1
     End Sub
 
     Private resizeTimer As New Timer With {.Interval = 200}
-
     Private Sub LoadJobCmb()
         jobsList = LoadJobs()
         ComboBox2.Items.Clear()
@@ -255,6 +308,7 @@ Public Class Form1
     End Sub
 
     Private Sub LoadRecords()
+        dgvRecords.Rows.Clear()
         Dim jobs As List(Of JobEntry) = LoadJobs()
         Dim counter As Integer = 1
 
@@ -286,27 +340,38 @@ Public Class Form1
 
     Private Async Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
+        Dim username As String = LicenseManager.GetUsernameFromRegistry()
+
         _departmentId = LicenseManager.GetDepartmentIdFromRegistry()
+        _departmentName = LicenseManager.GetDepartmentFromRegistry()
+
+        If String.IsNullOrWhiteSpace(_departmentId) OrElse
+       String.IsNullOrWhiteSpace(_departmentName) OrElse
+       String.IsNullOrWhiteSpace(_username) Then
+
+            MessageBox.Show("Unable to load license information. Please re-activate your copy.",
+                        "License Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Application.Exit()
+            Return
+        End If
 
         pnlCalendar.Visible = True
+        lblLoading.Visible = True
 
         jobsCache = Await LoadJobsAsync()
         lblLoading.Visible = False
 
-        pnlCalendar.GetType().GetProperty("DoubleBuffered",
-            Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic).
-            SetValue(pnlCalendar, True, Nothing)
-
-        Dim department As String = LicenseManager.GetDepartmentFromRegistry()
-
         If isNotActivated = False Then
-            Me.Text = department.ToUpper() & " Timetable System: Dashboard - Trial version"
-            Label5.Text = "Version 1.3 - Trial version"
-            LinkLabel6.Visible = True
+            Me.Text = _departmentName.ToUpper() & " Timetable System: Dashboard - Trial version"
+            Label5.Text = "Version 1.5 - Trial version"
+            ToolStripStatusLabel7.Text = "THIS PRODUCT IS SUBJECT TO EXPIRES IN: " & (3 - (Date.Now - Date.Parse(LicenseManager.GetTrialInstallDate())).Days) & " DAY(s).  /"
+            ToolStripStatusLabel8.Visible = True
+            ToolStripStatusLabel8.Text = "REGISTER MY PRODUCT"
         Else
-            Me.Text = department.ToUpper() & " Timetable System: Dashboard - Full version"
-            Label5.Text = "Version 1.3 - Full version"
-            LinkLabel6.Visible = False
+            Me.Text = _departmentName.ToUpper() & " Timetable System: Dashboard - Full version"
+            Label5.Text = "Version 1.5 - Full version"
+            ToolStripStatusLabel7.Visible = False
+            ToolStripStatusLabel8.Visible = False
         End If
 
         Me.KeyPreview = True
@@ -331,6 +396,7 @@ Public Class Form1
         DisableAllControls()
         LoadRecords()
     End Sub
+
 
     Private Sub Tile_Click(sender As Object, e As EventArgs)
         Dim clickedPanel As Panel
@@ -479,17 +545,13 @@ Public Class Form1
         Dim jobEnd = DateTimePicker2.Value
         Dim colorHex = ColorTranslator.ToHtml(colorPicker.BackColor)
 
-        Dim deptId As String = If(String.IsNullOrWhiteSpace(_departmentId),
-                                  LicenseManager.GetDepartmentFromRegistry(),
-                                  _departmentId)
-
         If colorPicker.BackColor = Color.Empty OrElse colorPicker.BackColor = SystemColors.Control Then
             Dim result As DialogResult = MsgBox("You haven't pick color for this job, do you want to proceed?", MessageBoxButtons.YesNo + MessageBoxIcon.Question)
             If result = DialogResult.Yes Then
-                GetJob.AddJob(jobTitle, jobDescription, jobStart, jobEnd, colorHex, deptId, AddressOf GenerateCalendar)
+                GetJob.AddJob(jobTitle, jobDescription, jobStart, jobEnd, colorHex, _departmentId, AddressOf GenerateCalendar)
             End If
         Else
-            GetJob.AddJob(jobTitle, jobDescription, jobStart, jobEnd, colorHex, deptId, AddressOf GenerateCalendar)
+            GetJob.AddJob(jobTitle, jobDescription, jobStart, jobEnd, colorHex, _departmentId, AddressOf GenerateCalendar)
         End If
     End Sub
 
@@ -577,7 +639,7 @@ Public Class Form1
         Label25.Text = ""
         Label26.Text = ""
         Label27.Text = ""
-        RichTextBox1.Text = ""
+        txtDesc.Text = ""
     End Sub
 
     Private Sub EnableAllControls()
@@ -594,11 +656,14 @@ Public Class Form1
         LinkLabel2.Visible = True
         LinkLabel3.Visible = True
         LinkLabel4.Visible = True
-        RichTextBox1.Visible = True
+        lblDesc.Visible = True
+        txtDesc.Visible = True
         lblFlagTo.Visible = True
         lblEndTo.Visible = True
         lblStartTo.Visible = True
         lblNameTo.Visible = True
+        LinkLabel1.Visible = True
+        cbDesc.Visible = True
         cmbBoxFlag.Visible = True
         dtp1.Visible = True
         dtp2.Visible = True
@@ -623,11 +688,13 @@ Public Class Form1
         LinkLabel2.Visible = False
         LinkLabel3.Visible = False
         LinkLabel4.Visible = False
-        RichTextBox1.Visible = False
+        lblDesc.Visible = False
+        txtDesc.Visible = False
         lblFlagTo.Visible = False
         lblEndTo.Visible = False
         lblStartTo.Visible = False
         lblNameTo.Visible = False
+        cbDesc.Visible = False
         cmbBoxFlag.Visible = False
         dtp1.Visible = False
         dtp2.Visible = False
@@ -654,7 +721,7 @@ Public Class Form1
         Label26.Text = selectedJob.StartDate.ToLongDateString()
         Label25.Text = selectedJob.EndDate.ToLongDateString()
         Label24.Text = selectedJob.Status
-        RichTextBox1.Text = selectedJob.Description
+        txtDesc.Text = selectedJob.Description
 
         If Label24.Text = "Upcoming" Then
             Label24.ForeColor = Color.White
@@ -813,8 +880,15 @@ Public Class Form1
         Dim exp_rec As New ExportOptions
         exp_rec.ShowDialog()
     End Sub
-
-    Private Sub LinkLabel6_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel6.LinkClicked
+    Private Sub ToolStripStatusLabel8_Click(sender As Object, e As EventArgs) Handles ToolStripStatusLabel8.Click
         Activation.ShowDialog()
+    End Sub
+
+    Private Sub lblDesc_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles lblDesc.LinkClicked
+
+    End Sub
+
+    Private Sub cbDesc_CheckedChanged(sender As Object, e As EventArgs) Handles cbDesc.CheckedChanged
+
     End Sub
 End Class

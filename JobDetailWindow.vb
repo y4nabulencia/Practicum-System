@@ -1,8 +1,16 @@
 ﻿Public Class JobDetailWindow
+    Public departmentId As String
 
     Public Sub LoadJobsForDate(currentDate As Date)
-        Dim departmentid As String = LicenseManager.GetDepartmentIdFromRegistry()
-        Dim jobsToday As List(Of JobEntry) = LoadJobsForDateFromDb(currentDate, departmentid)
+        Dim departmentId As String = LicenseManager.GetDepartmentIdFromRegistry()
+
+        If String.IsNullOrWhiteSpace(departmentId) Then
+            MessageBox.Show("Department ID could not be loaded. Please re-assign your department or contact support.",
+                            "Data Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Exit Sub
+        End If
+
+        Dim jobsToday As List(Of JobEntry) = LoadJobsForDateFromDb(currentDate, departmentId)
 
         FlowLayoutPanel1.Controls.Clear()
 
@@ -76,7 +84,7 @@
                              End Sub
 
                 addRow("From:", job.StartDate.ToLongDateString(), Color.Black)
-                addRow("To:", job.EndDate.ToLongDateString() + " (Expected due)", Color.Black)
+                addRow("To:", job.EndDate.ToLongDateString() & " (Expected due)", Color.Black)
                 addRow("Description:", job.Description, Color.Black)
                 addRow("Status:", status.ToUpper(), statusForeColor)
 

@@ -1,7 +1,7 @@
 ﻿Imports System.Net.Http
+Imports System.Text
 Imports System.Text.Json
 Imports System.Text.Json.Serialization
-Imports System.Threading.Tasks
 
 Public Class LicenseValidator
 
@@ -35,10 +35,27 @@ Public Class LicenseValidator
         Public Property DepartmentId As String
 
     End Class
+    Public Class LoginRequest
+        Public Property Username As String
+        Public Property Password As String
+        Public Property DepartmentId As String
+    End Class
+    Public Class LoginResponse
+        <JsonPropertyName("success")>
+        Public Property Success As Boolean
+
+        <JsonPropertyName("message")>
+        Public Property Message As String
+        <JsonPropertyName("departmentId")>
+        Public Property DepartmentId As String
+        <JsonPropertyName("departmentName")>
+        Public Property DepartmentName As String
+    End Class
 
     ' my fucking API URL's
     Private ReadOnly validateAPIUrl As String = "http://localhost:5262/api/license/validate"
     Private ReadOnly activateAPIUrl As String = "http://localhost:5262/api/license/activate"
+    Private ReadOnly loginAPIUrl As String = "http://localhost:5262/api/license/login"
 
     Public Async Function ValidateLicense(licenseKey As String, hwid As String, department As String, departmentId As String) As Task(Of LicenseValidationResult)
         Try
@@ -107,6 +124,44 @@ Public Class LicenseValidator
             Return New LicenseValidationResult With {
                 .IsValid = False,
                 .Reason = "Exception: " & ex.Message
+            }
+        End Try
+    End Function
+
+    Public Async Function Login(username As String, password As String, departmentId As String) As Task(Of LoginResponse)
+        Try
+            Using client As New HttpClient()
+                Dim payload As New LoginRequest With {
+                    .Username = username,
+                    .Password = password,
+                    .DepartmentId = departmentId
+                }
+
+                Dim json As String = JsonSerializer.Serialize(payload)
+                Dim content As New StringContent(json, Encoding.UTF8, "application/json")
+
+                Dim response As HttpResponseMessage = Await client.PostAsync(loginAPIUrl, content)
+                Dim responseString As String = Await response.Content.ReadAsStringAsync()
+
+                ' Deserialize no matter what (server always returns { success, message })
+                Dim result As LoginResponse = JsonSerializer.Deserialize(Of LoginResponse)(
+                    responseString,
+                    New JsonSerializerOptions With {.PropertyNameCaseInsensitive = True}
+                )
+
+                If result IsNot Nothing Then
+                    Return result
+                Else
+                    Return New LoginResponse With {
+                        .Success = False,
+                        .Message = "Invalid response from server."
+                    }
+                End If
+            End Using
+        Catch ex As Exception
+            Return New LoginResponse With {
+                .Success = False,
+                .Message = "Exception: " & ex.Message
             }
         End Try
     End Function
