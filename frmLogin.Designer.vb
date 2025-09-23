@@ -56,8 +56,6 @@ Partial Class frmLogin
         ' BorderlessButton1
         ' 
         BorderlessButton1.BackColor = Color.FromArgb(CByte(37), CByte(100), CByte(202))
-        BorderlessButton1.BorderColor = Color.Transparent
-        BorderlessButton1.BorderThickness = 1
         BorderlessButton1.FlatAppearance.BorderSize = 0
         BorderlessButton1.FlatStyle = FlatStyle.Flat
         BorderlessButton1.Font = New Font("Aptos Display", 11.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))

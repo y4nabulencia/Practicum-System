@@ -338,6 +338,65 @@
         LoadRecords()
     End Sub
 
+    Private Sub btnIcon()
+        With BorderlessButton1
+            .Text = "    ADD PROJECT"
+            .Image = My.Resources.ic_addjob_white
+            .ImageAlign = ContentAlignment.MiddleLeft
+            .TextAlign = ContentAlignment.MiddleCenter
+            .TextImageRelation = TextImageRelation.ImageBeforeText
+
+            .FlatStyle = FlatStyle.Flat
+            .FlatAppearance.BorderSize = 0
+            .ForeColor = Color.White
+            .Font = New Font("Aptos Display", 11, FontStyle.Bold)
+            .Padding = New Padding(12, 0, 0, 0) ' pushes content inward
+        End With
+
+        With BorderlessButton2
+            .Text = "    DELETE PROJECT"
+            .Image = My.Resources.ic_deletejob_white
+            .ImageAlign = ContentAlignment.MiddleLeft
+            .TextAlign = ContentAlignment.MiddleCenter
+            .TextImageRelation = TextImageRelation.ImageBeforeText
+
+            .FlatStyle = FlatStyle.Flat
+            .FlatAppearance.BorderSize = 0
+            .ForeColor = Color.White
+            .Font = New Font("Aptos Display", 11, FontStyle.Bold)
+            .Padding = New Padding(12, 0, 0, 0) ' pushes content inward
+        End With
+
+        With BorderlessButton3
+            .Text = "   CUSTOMIZE RECORDS"
+            .Image = My.Resources.ic_manage_white
+            .ImageAlign = ContentAlignment.MiddleLeft
+            .TextAlign = ContentAlignment.MiddleCenter
+            .TextImageRelation = TextImageRelation.ImageBeforeText
+
+            .FlatStyle = FlatStyle.Flat
+            .FlatAppearance.BorderSize = 0
+            .ForeColor = Color.White
+            .Font = New Font("Aptos Display", 11, FontStyle.Bold)
+            .Padding = New Padding(12, 0, 0, 0) ' pushes content inward
+        End With
+
+        With BorderlessButton4
+            .Text = "   HISTORY"
+            .Image = My.Resources.ic_records_white1
+            .ImageAlign = ContentAlignment.MiddleLeft
+            .TextAlign = ContentAlignment.MiddleCenter
+            .TextImageRelation = TextImageRelation.ImageBeforeText
+
+            .FlatStyle = FlatStyle.Flat
+            .FlatAppearance.BorderSize = 0
+            .ForeColor = Color.White
+            .Font = New Font("Aptos Display", 11, FontStyle.Bold)
+            .Padding = New Padding(12, 0, 0, 0) ' pushes content inward
+        End With
+
+    End Sub
+
     Private Async Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         Dim username As String = LicenseManager.GetUsernameFromRegistry()
@@ -395,6 +454,7 @@
         LoadJobCmb()
         DisableAllControls()
         LoadRecords()
+        btnIcon()
     End Sub
 
 
@@ -473,6 +533,12 @@
         LoadJobCmb()
         pnlAdd.BringToFront()
 
+        'btnIcon helper call
+        BorderlessButton1.Image = My.Resources.ic_addjob
+        BorderlessButton2.Image = My.Resources.ic_deletejob_white
+        BorderlessButton3.Image = My.Resources.ic_manage_white
+        BorderlessButton4.Image = My.Resources.ic_records_white1
+
         BorderlessButton1.BackColor = Color.FromArgb(255, 255, 255)
         BorderlessButton1.ForeColor = Color.FromArgb(31, 31, 31)
         BorderlessButton2.ForeColor = Color.FromArgb(255, 255, 255)
@@ -487,6 +553,12 @@
         LoadJobCmb()
         pnlDelete.BringToFront()
 
+        'btnIcon helper call
+        BorderlessButton1.Image = My.Resources.ic_addjob_white
+        BorderlessButton2.Image = My.Resources.ic_deletejob
+        BorderlessButton3.Image = My.Resources.ic_manage_white
+        BorderlessButton4.Image = My.Resources.ic_records_white1
+
         BorderlessButton1.BackColor = Color.FromArgb(37, 100, 201)
         BorderlessButton1.ForeColor = Color.FromArgb(255, 255, 255)
         BorderlessButton2.BackColor = Color.FromArgb(255, 255, 255)
@@ -499,6 +571,12 @@
 
     Private Sub BorderlessButton3_Click(sender As Object, e As EventArgs) Handles BorderlessButton3.Click
         pnlManage.BringToFront()
+
+        'btnIcon helper call
+        BorderlessButton1.Image = My.Resources.ic_addjob_white
+        BorderlessButton2.Image = My.Resources.ic_deletejob_white
+        BorderlessButton3.Image = My.Resources.ic_manage
+        BorderlessButton4.Image = My.Resources.ic_records_white1
 
         BorderlessButton1.BackColor = Color.FromArgb(37, 100, 201)
         BorderlessButton1.ForeColor = Color.FromArgb(255, 255, 255)
@@ -514,6 +592,12 @@
         ReloadRecords()
         pnlProjects.BringToFront()
 
+        'btnIcon helper call
+        BorderlessButton1.Image = My.Resources.ic_addjob_white
+        BorderlessButton2.Image = My.Resources.ic_deletejob_white
+        BorderlessButton3.Image = My.Resources.ic_manage_white
+        BorderlessButton4.Image = My.Resources.ic_records1
+
         BorderlessButton1.BackColor = Color.FromArgb(37, 100, 201)
         BorderlessButton1.ForeColor = Color.FromArgb(255, 255, 255)
         BorderlessButton2.BackColor = Color.FromArgb(37, 100, 201)
@@ -527,6 +611,12 @@
     Private Sub Panel1_Click(sender As Object, e As EventArgs) Handles Panel1.Click, Label3.Click, Label4.Click
         pnlCalendar.BringToFront()
         GenerateCalendar(currentDate)
+
+        'btnIcon helper call
+        BorderlessButton1.Image = My.Resources.ic_addjob_white
+        BorderlessButton2.Image = My.Resources.ic_deletejob_white
+        BorderlessButton3.Image = My.Resources.ic_manage_white
+        BorderlessButton4.Image = My.Resources.ic_records_white1
 
         BorderlessButton1.BackColor = Color.FromArgb(37, 100, 201)
         BorderlessButton1.ForeColor = Color.FromArgb(255, 255, 255)

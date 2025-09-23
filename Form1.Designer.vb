@@ -221,8 +221,6 @@ Partial Class Form1
         ' BorderlessButton4
         ' 
         BorderlessButton4.BackColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
-        BorderlessButton4.BorderColor = Color.Transparent
-        BorderlessButton4.BorderThickness = 1
         BorderlessButton4.Cursor = Cursors.Hand
         BorderlessButton4.FlatAppearance.BorderSize = 0
         BorderlessButton4.FlatStyle = FlatStyle.Flat
@@ -238,8 +236,6 @@ Partial Class Form1
         ' BorderlessButton3
         ' 
         BorderlessButton3.BackColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
-        BorderlessButton3.BorderColor = Color.Transparent
-        BorderlessButton3.BorderThickness = 1
         BorderlessButton3.Cursor = Cursors.Hand
         BorderlessButton3.FlatAppearance.BorderSize = 0
         BorderlessButton3.FlatStyle = FlatStyle.Flat
@@ -255,8 +251,6 @@ Partial Class Form1
         ' BorderlessButton2
         ' 
         BorderlessButton2.BackColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
-        BorderlessButton2.BorderColor = Color.Transparent
-        BorderlessButton2.BorderThickness = 1
         BorderlessButton2.Cursor = Cursors.Hand
         BorderlessButton2.FlatAppearance.BorderSize = 0
         BorderlessButton2.FlatStyle = FlatStyle.Flat
@@ -272,8 +266,6 @@ Partial Class Form1
         ' BorderlessButton1
         ' 
         BorderlessButton1.BackColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
-        BorderlessButton1.BorderColor = Color.Transparent
-        BorderlessButton1.BorderThickness = 1
         BorderlessButton1.Cursor = Cursors.Hand
         BorderlessButton1.FlatAppearance.BorderSize = 0
         BorderlessButton1.FlatStyle = FlatStyle.Flat
