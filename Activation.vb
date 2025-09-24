@@ -51,6 +51,9 @@ Public Class Activation
 
         LicenseManager.SaveLicenseData(enteredKey, Department, DepartmentId)
 
+        LicenseManager.SaveTrialJobCount(0)
+        Form1.LimitPerClick = 0
+
         MessageBox.Show("License successfully activated!" & Environment.NewLine & Environment.NewLine &
                 "License: " & enteredKey & Environment.NewLine &
                 "HWID: " & myHWID,

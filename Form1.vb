@@ -12,6 +12,9 @@
     Private selectedDate As Date = Date.MinValue
     Private jobDescription As New Dictionary(Of DateTime, String)
 
+    Public Shared TrialExpired As Boolean = False
+    Public Shared LimitPerClick As Integer
+
     Public isNotActivated As Boolean = False
 
     ' 🔹 Centralized restart logic
@@ -450,6 +453,8 @@
         DateTimePicker1.Format = DateTimePickerFormat.Custom
         DateTimePicker1.CustomFormat = " "
 
+        LimitPerClick = LicenseManager.GetTrialJobCount()
+
         GenerateCalendar(currentDate)
         LoadJobCmb()
         DisableAllControls()
@@ -529,7 +534,7 @@
         End Select
     End Sub
 
-    Private Sub BorderlessButton1_MouseClick(sender As Object, e As EventArgs) Handles BorderlessButton1.MouseClick
+    Private Sub BorderlessButton1_MouseClick(sender As Object, e As EventArgs) Handles BorderlessButton1.Click
         LoadJobCmb()
         pnlAdd.BringToFront()
 
@@ -629,6 +634,11 @@
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        If TrialExpired AndAlso LimitPerClick >= 5 Then
+            MessageBox.Show("Trial expired. You can only add up to 5 jobs in trial version. Please activate for unlimited addition of jobs or projects.",
+                        "Trial Expired", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Return
+        End If
         Dim jobTitle = txtTitle.Text
         Dim jobDescription = txtDescription.Text
         Dim jobStart = DateTimePicker1.Value
@@ -642,6 +652,11 @@
             End If
         Else
             GetJob.AddJob(jobTitle, jobDescription, jobStart, jobEnd, colorHex, _departmentId, AddressOf GenerateCalendar)
+        End If
+        ' Increment and save count securely
+        If TrialExpired Then
+            LimitPerClick += 1
+            LicenseManager.SaveTrialJobCount(LimitPerClick)
         End If
     End Sub
 
@@ -758,10 +773,6 @@
         dtp1.Visible = True
         dtp2.Visible = True
         txtName.Visible = True
-        LineSeparator1.Visible = True
-        LineSeparator4.Visible = True
-        LineSeparator5.Visible = True
-        LineSeparator6.Visible = True
     End Sub
 
     Private Sub DisableAllControls()
@@ -789,10 +800,6 @@
         dtp1.Visible = False
         dtp2.Visible = False
         txtName.Visible = False
-        LineSeparator1.Visible = False
-        LineSeparator4.Visible = False
-        LineSeparator5.Visible = False
-        LineSeparator6.Visible = False
         txtName.Text = ""
         cmbBoxFlag.Text = ""
         lblNameTo.Checked = False

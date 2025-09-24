@@ -28,14 +28,13 @@ Partial Class Form1
         Dim DataGridViewCellStyle3 As DataGridViewCellStyle = New DataGridViewCellStyle()
         Dim DataGridViewCellStyle4 As DataGridViewCellStyle = New DataGridViewCellStyle()
         Panel2 = New Panel()
+        BorderlessButton3 = New BorderlessButton()
+        BorderlessButton4 = New BorderlessButton()
+        BorderlessButton2 = New BorderlessButton()
+        BorderlessButton1 = New BorderlessButton()
         Panel1 = New Panel()
         Label4 = New Label()
         Label3 = New Label()
-        LineSeparator2 = New LineSeparator()
-        BorderlessButton4 = New BorderlessButton()
-        BorderlessButton3 = New BorderlessButton()
-        BorderlessButton2 = New BorderlessButton()
-        BorderlessButton1 = New BorderlessButton()
         Label5 = New Label()
         lblMonth = New Label()
         Label2 = New Label()
@@ -45,6 +44,7 @@ Partial Class Form1
         pnlCalendar = New Panel()
         lblLoading = New Label()
         pnlAdd = New Panel()
+        LineSeparator8 = New LineSeparator()
         lblStatus = New Label()
         Label17 = New Label()
         Label15 = New Label()
@@ -55,7 +55,6 @@ Partial Class Form1
         txtDescription = New RichTextBox()
         Button2 = New Button()
         Label10 = New Label()
-        LineSeparator3 = New LineSeparator()
         Label14 = New Label()
         Label13 = New Label()
         Label9 = New Label()
@@ -93,13 +92,9 @@ Partial Class Form1
         dtp2 = New DateTimePicker()
         dtp1 = New DateTimePicker()
         txtName = New TextBox()
-        LineSeparator5 = New LineSeparator()
         lblNameTo = New CheckBox()
-        LineSeparator4 = New LineSeparator()
         lblStartTo = New CheckBox()
-        LineSeparator1 = New LineSeparator()
         lblEndTo = New CheckBox()
-        LineSeparator6 = New LineSeparator()
         lblFlagTo = New CheckBox()
         txtDesc = New RichTextBox()
         Label24 = New Label()
@@ -111,7 +106,6 @@ Partial Class Form1
         Label30 = New Label()
         Label31 = New Label()
         Label32 = New Label()
-        LineSeparator7 = New LineSeparator()
         cmbLoadManage = New ComboBox()
         Label33 = New Label()
         Panel5 = New Panel()
@@ -157,12 +151,11 @@ Partial Class Form1
         ' Panel2
         ' 
         Panel2.BackColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
-        Panel2.Controls.Add(Panel1)
-        Panel2.Controls.Add(LineSeparator2)
-        Panel2.Controls.Add(BorderlessButton4)
         Panel2.Controls.Add(BorderlessButton3)
+        Panel2.Controls.Add(BorderlessButton4)
         Panel2.Controls.Add(BorderlessButton2)
         Panel2.Controls.Add(BorderlessButton1)
+        Panel2.Controls.Add(Panel1)
         Panel2.Controls.Add(Label5)
         Panel2.Controls.Add(lblMonth)
         Panel2.Controls.Add(Label2)
@@ -174,6 +167,62 @@ Partial Class Form1
         Panel2.Name = "Panel2"
         Panel2.Size = New Size(237, 801)
         Panel2.TabIndex = 1
+        ' 
+        ' BorderlessButton3
+        ' 
+        BorderlessButton3.BackColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
+        BorderlessButton3.FlatAppearance.BorderSize = 0
+        BorderlessButton3.FlatStyle = FlatStyle.Flat
+        BorderlessButton3.Font = New Font("Aptos Display", 11.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        BorderlessButton3.ForeColor = Color.White
+        BorderlessButton3.Location = New Point(0, 359)
+        BorderlessButton3.Name = "BorderlessButton3"
+        BorderlessButton3.Size = New Size(237, 65)
+        BorderlessButton3.TabIndex = 16
+        BorderlessButton3.Text = "Activate"
+        BorderlessButton3.UseVisualStyleBackColor = False
+        ' 
+        ' BorderlessButton4
+        ' 
+        BorderlessButton4.BackColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
+        BorderlessButton4.FlatAppearance.BorderSize = 0
+        BorderlessButton4.FlatStyle = FlatStyle.Flat
+        BorderlessButton4.Font = New Font("Aptos Display", 11.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        BorderlessButton4.ForeColor = Color.White
+        BorderlessButton4.Location = New Point(0, 424)
+        BorderlessButton4.Name = "BorderlessButton4"
+        BorderlessButton4.Size = New Size(237, 65)
+        BorderlessButton4.TabIndex = 15
+        BorderlessButton4.Text = "Activate"
+        BorderlessButton4.UseVisualStyleBackColor = False
+        ' 
+        ' BorderlessButton2
+        ' 
+        BorderlessButton2.BackColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
+        BorderlessButton2.FlatAppearance.BorderSize = 0
+        BorderlessButton2.FlatStyle = FlatStyle.Flat
+        BorderlessButton2.Font = New Font("Aptos Display", 11.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        BorderlessButton2.ForeColor = Color.White
+        BorderlessButton2.Location = New Point(0, 294)
+        BorderlessButton2.Name = "BorderlessButton2"
+        BorderlessButton2.Size = New Size(237, 65)
+        BorderlessButton2.TabIndex = 14
+        BorderlessButton2.Text = "Activate"
+        BorderlessButton2.UseVisualStyleBackColor = False
+        ' 
+        ' BorderlessButton1
+        ' 
+        BorderlessButton1.BackColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
+        BorderlessButton1.FlatAppearance.BorderSize = 0
+        BorderlessButton1.FlatStyle = FlatStyle.Flat
+        BorderlessButton1.Font = New Font("Aptos Display", 11.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        BorderlessButton1.ForeColor = Color.White
+        BorderlessButton1.Location = New Point(0, 229)
+        BorderlessButton1.Name = "BorderlessButton1"
+        BorderlessButton1.Size = New Size(237, 65)
+        BorderlessButton1.TabIndex = 13
+        BorderlessButton1.Text = "Activate"
+        BorderlessButton1.UseVisualStyleBackColor = False
         ' 
         ' Panel1
         ' 
@@ -204,79 +253,6 @@ Partial Class Form1
         Label3.Size = New Size(193, 43)
         Label3.TabIndex = 10
         Label3.Text = "TIMETABLE"
-        ' 
-        ' LineSeparator2
-        ' 
-        LineSeparator2.Anchor = AnchorStyles.Left
-        LineSeparator2.BackColor = Color.Transparent
-        LineSeparator2.ForeColor = Color.Black
-        LineSeparator2.LineColor = Color.White
-        LineSeparator2.Location = New Point(23, 631)
-        LineSeparator2.Name = "LineSeparator2"
-        LineSeparator2.Orientation = LineSeparator.LineOrientation.Horizontal
-        LineSeparator2.Size = New Size(180, 11)
-        LineSeparator2.TabIndex = 15
-        LineSeparator2.Text = "LineSeparator2"
-        ' 
-        ' BorderlessButton4
-        ' 
-        BorderlessButton4.BackColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
-        BorderlessButton4.Cursor = Cursors.Hand
-        BorderlessButton4.FlatAppearance.BorderSize = 0
-        BorderlessButton4.FlatStyle = FlatStyle.Flat
-        BorderlessButton4.Font = New Font("Aptos Display", 11.25F, FontStyle.Bold)
-        BorderlessButton4.ForeColor = Color.WhiteSmoke
-        BorderlessButton4.Location = New Point(0, 441)
-        BorderlessButton4.Name = "BorderlessButton4"
-        BorderlessButton4.Size = New Size(237, 85)
-        BorderlessButton4.TabIndex = 14
-        BorderlessButton4.Text = "PROJECT RECORDS / EXPORT"
-        BorderlessButton4.UseVisualStyleBackColor = False
-        ' 
-        ' BorderlessButton3
-        ' 
-        BorderlessButton3.BackColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
-        BorderlessButton3.Cursor = Cursors.Hand
-        BorderlessButton3.FlatAppearance.BorderSize = 0
-        BorderlessButton3.FlatStyle = FlatStyle.Flat
-        BorderlessButton3.Font = New Font("Aptos Display", 11.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        BorderlessButton3.ForeColor = Color.WhiteSmoke
-        BorderlessButton3.Location = New Point(0, 356)
-        BorderlessButton3.Name = "BorderlessButton3"
-        BorderlessButton3.Size = New Size(237, 85)
-        BorderlessButton3.TabIndex = 13
-        BorderlessButton3.Text = "MANAGE PROJECT"
-        BorderlessButton3.UseVisualStyleBackColor = False
-        ' 
-        ' BorderlessButton2
-        ' 
-        BorderlessButton2.BackColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
-        BorderlessButton2.Cursor = Cursors.Hand
-        BorderlessButton2.FlatAppearance.BorderSize = 0
-        BorderlessButton2.FlatStyle = FlatStyle.Flat
-        BorderlessButton2.Font = New Font("Aptos Display", 11F, FontStyle.Bold)
-        BorderlessButton2.ForeColor = Color.WhiteSmoke
-        BorderlessButton2.Location = New Point(0, 271)
-        BorderlessButton2.Name = "BorderlessButton2"
-        BorderlessButton2.Size = New Size(237, 85)
-        BorderlessButton2.TabIndex = 12
-        BorderlessButton2.Text = "DELETE PROJECT"
-        BorderlessButton2.UseVisualStyleBackColor = False
-        ' 
-        ' BorderlessButton1
-        ' 
-        BorderlessButton1.BackColor = Color.FromArgb(CByte(37), CByte(100), CByte(201))
-        BorderlessButton1.Cursor = Cursors.Hand
-        BorderlessButton1.FlatAppearance.BorderSize = 0
-        BorderlessButton1.FlatStyle = FlatStyle.Flat
-        BorderlessButton1.Font = New Font("Aptos Display", 11F, FontStyle.Bold)
-        BorderlessButton1.ForeColor = Color.WhiteSmoke
-        BorderlessButton1.Location = New Point(0, 186)
-        BorderlessButton1.Name = "BorderlessButton1"
-        BorderlessButton1.Size = New Size(237, 85)
-        BorderlessButton1.TabIndex = 11
-        BorderlessButton1.Text = "ADD PROJECT"
-        BorderlessButton1.UseVisualStyleBackColor = False
         ' 
         ' Label5
         ' 
@@ -344,7 +320,7 @@ Partial Class Form1
         Panel3.Dock = DockStyle.Fill
         Panel3.Location = New Point(237, 0)
         Panel3.Name = "Panel3"
-        Panel3.Size = New Size(1376, 801)
+        Panel3.Size = New Size(1376, 779)
         Panel3.TabIndex = 2
         ' 
         ' pnlCalendar
@@ -354,7 +330,7 @@ Partial Class Form1
         pnlCalendar.Dock = DockStyle.Fill
         pnlCalendar.Location = New Point(0, 0)
         pnlCalendar.Name = "pnlCalendar"
-        pnlCalendar.Size = New Size(1376, 801)
+        pnlCalendar.Size = New Size(1376, 779)
         pnlCalendar.TabIndex = 0
         ' 
         ' lblLoading
@@ -362,7 +338,7 @@ Partial Class Form1
         lblLoading.Anchor = AnchorStyles.Left
         lblLoading.AutoSize = True
         lblLoading.Font = New Font("Aptos Narrow", 11.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        lblLoading.Location = New Point(671, 387)
+        lblLoading.Location = New Point(671, 376)
         lblLoading.Name = "lblLoading"
         lblLoading.Size = New Size(19, 19)
         lblLoading.TabIndex = 6
@@ -370,6 +346,7 @@ Partial Class Form1
         ' 
         ' pnlAdd
         ' 
+        pnlAdd.Controls.Add(LineSeparator8)
         pnlAdd.Controls.Add(lblStatus)
         pnlAdd.Controls.Add(Label17)
         pnlAdd.Controls.Add(Label15)
@@ -380,7 +357,6 @@ Partial Class Form1
         pnlAdd.Controls.Add(txtDescription)
         pnlAdd.Controls.Add(Button2)
         pnlAdd.Controls.Add(Label10)
-        pnlAdd.Controls.Add(LineSeparator3)
         pnlAdd.Controls.Add(Label14)
         pnlAdd.Controls.Add(Label13)
         pnlAdd.Controls.Add(Label9)
@@ -391,15 +367,26 @@ Partial Class Form1
         pnlAdd.Dock = DockStyle.Fill
         pnlAdd.Location = New Point(0, 0)
         pnlAdd.Name = "pnlAdd"
-        pnlAdd.Size = New Size(1376, 801)
+        pnlAdd.Size = New Size(1376, 779)
         pnlAdd.TabIndex = 1
+        ' 
+        ' LineSeparator8
+        ' 
+        LineSeparator8.BackColor = Color.Transparent
+        LineSeparator8.LineColor = Color.Gray
+        LineSeparator8.Location = New Point(618, 30)
+        LineSeparator8.Name = "LineSeparator8"
+        LineSeparator8.Orientation = LineSeparator.LineOrientation.Vertical
+        LineSeparator8.Size = New Size(10, 704)
+        LineSeparator8.TabIndex = 28
+        LineSeparator8.Text = "LineSeparator8"
         ' 
         ' lblStatus
         ' 
         lblStatus.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
         lblStatus.AutoSize = True
         lblStatus.Font = New Font("Aptos Display", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        lblStatus.Location = New Point(53, 738)
+        lblStatus.Location = New Point(53, 716)
         lblStatus.Name = "lblStatus"
         lblStatus.Size = New Size(0, 20)
         lblStatus.TabIndex = 27
@@ -459,7 +446,7 @@ Partial Class Form1
         ' 
         Button1.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
         Button1.Font = New Font("Aptos Display", 12F)
-        Button1.Location = New Point(1186, 684)
+        Button1.Location = New Point(1186, 662)
         Button1.Name = "Button1"
         Button1.Size = New Size(142, 33)
         Button1.TabIndex = 23
@@ -481,7 +468,7 @@ Partial Class Form1
         ' 
         Button2.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
         Button2.Font = New Font("Aptos Display", 12F)
-        Button2.Location = New Point(1024, 684)
+        Button2.Location = New Point(1024, 662)
         Button2.Name = "Button2"
         Button2.Size = New Size(142, 33)
         Button2.TabIndex = 24
@@ -498,18 +485,6 @@ Partial Class Form1
         Label10.Size = New Size(135, 20)
         Label10.TabIndex = 9
         Label10.Text = "Project Description:"
-        ' 
-        ' LineSeparator3
-        ' 
-        LineSeparator3.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom
-        LineSeparator3.BackColor = Color.Transparent
-        LineSeparator3.LineColor = Color.Gray
-        LineSeparator3.Location = New Point(609, 54)
-        LineSeparator3.Name = "LineSeparator3"
-        LineSeparator3.Orientation = LineSeparator.LineOrientation.Vertical
-        LineSeparator3.Size = New Size(10, 640)
-        LineSeparator3.TabIndex = 15
-        LineSeparator3.Text = "LineSeparator3"
         ' 
         ' Label14
         ' 
@@ -593,7 +568,7 @@ Partial Class Form1
         pnlDelete.Font = New Font("Aptos Display", 11.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         pnlDelete.Location = New Point(0, 0)
         pnlDelete.Name = "pnlDelete"
-        pnlDelete.Size = New Size(1376, 801)
+        pnlDelete.Size = New Size(1376, 779)
         pnlDelete.TabIndex = 0
         ' 
         ' Label6
@@ -623,7 +598,7 @@ Partial Class Form1
         GroupBox1.Font = New Font("Aptos Display", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         GroupBox1.Location = New Point(53, 249)
         GroupBox1.Name = "GroupBox1"
-        GroupBox1.Size = New Size(1275, 412)
+        GroupBox1.Size = New Size(1275, 390)
         GroupBox1.TabIndex = 29
         GroupBox1.TabStop = False
         GroupBox1.Text = "Project Details"
@@ -733,7 +708,7 @@ Partial Class Form1
         ' 
         delStatus.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
         delStatus.AutoSize = True
-        delStatus.Location = New Point(171, 727)
+        delStatus.Location = New Point(171, 705)
         delStatus.Name = "delStatus"
         delStatus.Size = New Size(0, 19)
         delStatus.TabIndex = 28
@@ -753,7 +728,7 @@ Partial Class Form1
         ' Button3
         ' 
         Button3.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
-        Button3.Location = New Point(53, 723)
+        Button3.Location = New Point(53, 701)
         Button3.Name = "Button3"
         Button3.Size = New Size(104, 35)
         Button3.TabIndex = 2
@@ -791,7 +766,7 @@ Partial Class Form1
         pnlManage.Dock = DockStyle.Fill
         pnlManage.Location = New Point(0, 0)
         pnlManage.Name = "pnlManage"
-        pnlManage.Size = New Size(1376, 801)
+        pnlManage.Size = New Size(1376, 779)
         pnlManage.TabIndex = 0
         ' 
         ' Panel4
@@ -808,13 +783,9 @@ Partial Class Form1
         Panel4.Controls.Add(dtp2)
         Panel4.Controls.Add(dtp1)
         Panel4.Controls.Add(txtName)
-        Panel4.Controls.Add(LineSeparator5)
         Panel4.Controls.Add(lblNameTo)
-        Panel4.Controls.Add(LineSeparator4)
         Panel4.Controls.Add(lblStartTo)
-        Panel4.Controls.Add(LineSeparator1)
         Panel4.Controls.Add(lblEndTo)
-        Panel4.Controls.Add(LineSeparator6)
         Panel4.Controls.Add(lblFlagTo)
         Panel4.Controls.Add(txtDesc)
         Panel4.Controls.Add(Label24)
@@ -826,12 +797,11 @@ Partial Class Form1
         Panel4.Controls.Add(Label30)
         Panel4.Controls.Add(Label31)
         Panel4.Controls.Add(Label32)
-        Panel4.Controls.Add(LineSeparator7)
         Panel4.Controls.Add(cmbLoadManage)
         Panel4.Controls.Add(Label33)
         Panel4.Location = New Point(53, 244)
         Panel4.Name = "Panel4"
-        Panel4.Size = New Size(1264, 475)
+        Panel4.Size = New Size(1264, 453)
         Panel4.TabIndex = 30
         ' 
         ' cbDesc
@@ -950,17 +920,6 @@ Partial Class Form1
         txtName.Size = New Size(238, 27)
         txtName.TabIndex = 24
         ' 
-        ' LineSeparator5
-        ' 
-        LineSeparator5.BackColor = Color.Transparent
-        LineSeparator5.LineColor = Color.Gray
-        LineSeparator5.Location = New Point(617, 100)
-        LineSeparator5.Name = "LineSeparator5"
-        LineSeparator5.Orientation = LineSeparator.LineOrientation.Vertical
-        LineSeparator5.Size = New Size(10, 17)
-        LineSeparator5.TabIndex = 23
-        LineSeparator5.Text = "LineSeparator5"
-        ' 
         ' lblNameTo
         ' 
         lblNameTo.AutoSize = True
@@ -971,17 +930,6 @@ Partial Class Form1
         lblNameTo.TabIndex = 22
         lblNameTo.Text = "Edit name to"
         lblNameTo.UseVisualStyleBackColor = True
-        ' 
-        ' LineSeparator4
-        ' 
-        LineSeparator4.BackColor = Color.Transparent
-        LineSeparator4.LineColor = Color.Gray
-        LineSeparator4.Location = New Point(617, 143)
-        LineSeparator4.Name = "LineSeparator4"
-        LineSeparator4.Orientation = LineSeparator.LineOrientation.Vertical
-        LineSeparator4.Size = New Size(10, 17)
-        LineSeparator4.TabIndex = 20
-        LineSeparator4.Text = "LineSeparator4"
         ' 
         ' lblStartTo
         ' 
@@ -994,17 +942,6 @@ Partial Class Form1
         lblStartTo.Text = "Edit start to"
         lblStartTo.UseVisualStyleBackColor = True
         ' 
-        ' LineSeparator1
-        ' 
-        LineSeparator1.BackColor = Color.Transparent
-        LineSeparator1.LineColor = Color.Gray
-        LineSeparator1.Location = New Point(617, 189)
-        LineSeparator1.Name = "LineSeparator1"
-        LineSeparator1.Orientation = LineSeparator.LineOrientation.Vertical
-        LineSeparator1.Size = New Size(10, 17)
-        LineSeparator1.TabIndex = 17
-        LineSeparator1.Text = "LineSeparator1"
-        ' 
         ' lblEndTo
         ' 
         lblEndTo.AutoSize = True
@@ -1015,17 +952,6 @@ Partial Class Form1
         lblEndTo.TabIndex = 16
         lblEndTo.Text = "Edit end to"
         lblEndTo.UseVisualStyleBackColor = True
-        ' 
-        ' LineSeparator6
-        ' 
-        LineSeparator6.BackColor = Color.Transparent
-        LineSeparator6.LineColor = Color.Gray
-        LineSeparator6.Location = New Point(617, 233)
-        LineSeparator6.Name = "LineSeparator6"
-        LineSeparator6.Orientation = LineSeparator.LineOrientation.Vertical
-        LineSeparator6.Size = New Size(10, 17)
-        LineSeparator6.TabIndex = 14
-        LineSeparator6.Text = "LineSeparator6"
         ' 
         ' lblFlagTo
         ' 
@@ -1139,17 +1065,6 @@ Partial Class Form1
         Label32.TabIndex = 3
         Label32.Text = "Project/Job:"
         ' 
-        ' LineSeparator7
-        ' 
-        LineSeparator7.BackColor = Color.Transparent
-        LineSeparator7.LineColor = Color.Gray
-        LineSeparator7.Location = New Point(65, 74)
-        LineSeparator7.Name = "LineSeparator7"
-        LineSeparator7.Orientation = LineSeparator.LineOrientation.Horizontal
-        LineSeparator7.Size = New Size(1130, 10)
-        LineSeparator7.TabIndex = 2
-        LineSeparator7.Text = "LineSeparator7"
-        ' 
         ' cmbLoadManage
         ' 
         cmbLoadManage.DropDownStyle = ComboBoxStyle.DropDownList
@@ -1234,7 +1149,7 @@ Partial Class Form1
         pnlProjects.Dock = DockStyle.Fill
         pnlProjects.Location = New Point(0, 0)
         pnlProjects.Name = "pnlProjects"
-        pnlProjects.Size = New Size(1376, 801)
+        pnlProjects.Size = New Size(1376, 779)
         pnlProjects.TabIndex = 28
         ' 
         ' Label43
@@ -1242,7 +1157,7 @@ Partial Class Form1
         Label43.Anchor = AnchorStyles.Bottom
         Label43.AutoSize = True
         Label43.Font = New Font("Aptos Display", 11.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label43.Location = New Point(498, 752)
+        Label43.Location = New Point(498, 730)
         Label43.Name = "Label43"
         Label43.Size = New Size(335, 19)
         Label43.TabIndex = 34
@@ -1254,7 +1169,7 @@ Partial Class Form1
         LinkLabel5.AutoSize = True
         LinkLabel5.Font = New Font("Aptos Display", 11.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         LinkLabel5.LinkBehavior = LinkBehavior.NeverUnderline
-        LinkLabel5.Location = New Point(204, 752)
+        LinkLabel5.Location = New Point(204, 730)
         LinkLabel5.Name = "LinkLabel5"
         LinkLabel5.Size = New Size(111, 19)
         LinkLabel5.TabIndex = 33
@@ -1297,7 +1212,7 @@ Partial Class Form1
         dgvRecords.RowHeadersVisible = False
         DataGridViewCellStyle4.BackColor = Color.White
         dgvRecords.RowsDefaultCellStyle = DataGridViewCellStyle4
-        dgvRecords.Size = New Size(1376, 717)
+        dgvRecords.Size = New Size(1376, 695)
         dgvRecords.TabIndex = 30
         ' 
         ' Column6
@@ -1346,7 +1261,7 @@ Partial Class Form1
         Label7.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
         Label7.AutoSize = True
         Label7.Font = New Font("Aptos Display", 11.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label7.Location = New Point(31, 752)
+        Label7.Location = New Point(31, 730)
         Label7.Name = "Label7"
         Label7.Size = New Size(171, 19)
         Label7.TabIndex = 32
@@ -1425,8 +1340,8 @@ Partial Class Form1
         AutoScaleMode = AutoScaleMode.Font
         AutoSize = True
         ClientSize = New Size(1613, 801)
-        Controls.Add(StatusStrip1)
         Controls.Add(Panel3)
+        Controls.Add(StatusStrip1)
         Controls.Add(Panel2)
         FormBorderStyle = FormBorderStyle.FixedSingle
         Name = "Form1"
@@ -1571,5 +1486,6 @@ Partial Class Form1
     Friend WithEvents cbDesc As CheckBox
     Friend WithEvents ToolStripStatusLabel7 As ToolStripStatusLabel
     Friend WithEvents ToolStripStatusLabel8 As ToolStripStatusLabel
+    Friend WithEvents LineSeparator8 As LineSeparator
 
 End Class

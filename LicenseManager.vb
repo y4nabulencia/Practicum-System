@@ -7,7 +7,36 @@ Imports Microsoft.Win32
 
 Public Class LicenseManager
     Private Const RegKeyPath As String = "SOFTWARE\FMESD\TimetableSystem"
-    Private Const TrialDays As Integer = 3
+    Public Const TrialDays As Integer = 3
+    Public Enum LicenseState
+        Full
+        Trial
+        TrialExpired
+    End Enum
+    Public Shared Function GetLicenseState() As LicenseState
+        ' If there's a license key present, treat as Full (server validation still happens in startup)
+        Dim licenseKey = GetLicenseKeyFromRegistry()
+        If Not String.IsNullOrEmpty(licenseKey) Then
+            Return LicenseState.Full
+        End If
+
+        ' If no license key, check trial install date
+        Dim installDateOpt As Date? = GetTrialInstallDate()
+        If Not installDateOpt.HasValue Then
+            ' first-run fallback: create trial data and treat as active trial
+            SaveTrialData(Date.Today)
+            Return LicenseState.Trial
+        End If
+
+        Dim installDate As Date = installDateOpt.Value
+        Dim daysUsed As Integer = (Date.Today - installDate).Days
+
+        If daysUsed <= TrialDays Then
+            Return LicenseState.Trial
+        Else
+            Return LicenseState.TrialExpired
+        End If
+    End Function
 
     Private Shared Function Protect(data As String) As String
         If String.IsNullOrEmpty(data) Then Return ""
@@ -244,5 +273,47 @@ Public Class LicenseManager
         Catch
             Return False
         End Try
+    End Function
+    ' Save the trial job count securely
+    Public Shared Sub SaveTrialJobCount(count As Integer)
+        Using key As RegistryKey = Registry.CurrentUser.CreateSubKey(RegKeyPath)
+            ' Protect the count
+            Dim protectedCount As String = Protect(count.ToString())
+
+            ' Save value
+            key.SetValue("TrialJobs", protectedCount)
+
+            ' Create a hash to detect tampering
+            Dim combined As String = count.ToString() & "|" & GetHWID()
+            Dim hash As String = ComputeSha256(combined)
+            key.SetValue("TrialJobsHash", hash)
+        End Using
+    End Sub
+
+    ' Load the trial job count securely
+    Public Shared Function GetTrialJobCount() As Integer
+        Try
+            Using key As RegistryKey = Registry.CurrentUser.OpenSubKey(RegKeyPath, False)
+                If key Is Nothing Then Return 0
+
+                Dim protectedCount As String = CStr(key.GetValue("TrialJobs", ""))
+                Dim decryptedCount As String = Unprotect(protectedCount)
+
+                Dim storedHash As String = CStr(key.GetValue("TrialJobsHash", ""))
+                Dim expectedHash As String = ComputeSha256(decryptedCount & "|" & GetHWID())
+
+                ' Check tampering
+                If Not String.Equals(storedHash, expectedHash, StringComparison.Ordinal) Then
+                    Return 0 ' tampered or corrupted
+                End If
+
+                Dim count As Integer
+                If Integer.TryParse(decryptedCount, count) Then
+                    Return count
+                End If
+            End Using
+        Catch
+        End Try
+        Return 0
     End Function
 End Class

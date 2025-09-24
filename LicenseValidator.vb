@@ -53,9 +53,9 @@ Public Class LicenseValidator
     End Class
 
     ' my fucking API URL's
-    Private ReadOnly validateAPIUrl As String = "http://localhost:5262/api/license/validate"
-    Private ReadOnly activateAPIUrl As String = "http://localhost:5262/api/license/activate"
-    Private ReadOnly loginAPIUrl As String = "http://localhost:5262/api/license/login"
+    Private ReadOnly validateAPIUrl As String = "http://localhost:5000/api/license/validate"
+    Private ReadOnly activateAPIUrl As String = "http://localhost:5000/api/license/activate"
+    Private ReadOnly loginAPIUrl As String = "http://localhost:5000/api/license/login"
 
     Public Async Function ValidateLicense(licenseKey As String, hwid As String, department As String, departmentId As String) As Task(Of LicenseValidationResult)
         Try

@@ -3,7 +3,7 @@
 Namespace My
     Partial Friend Class MyApplication
 
-        Private Sub MyApplication_Startup(sender As Object, e As ApplicationServices.StartupEventArgs) Handles Me.Startup
+        Private Async Sub MyApplication_Startup(sender As Object, e As ApplicationServices.StartupEventArgs) Handles Me.Startup
 
             If Not LicenseManager.DoesRegistryKeyExist() Then
                 Using deptForm As New Timetable_Department()
@@ -57,41 +57,46 @@ Namespace My
                 End If
             End Using
 
+            ' Determine a single license state early (uses LicenseManager.GetLicenseState)
+            Dim licenseState = LicenseManager.GetLicenseState()
+
+            ' Ensure Form1 fields are set BEFORE Form1 uses them (avoid half-initialised UI)
+            Form1.TrialExpired = (licenseState = LicenseManager.LicenseState.TrialExpired)
+            Form1.isNotActivated = (licenseState <> LicenseManager.LicenseState.Full)
+
+            ' Load the persisted trial-add counter (secure) so Add button logic is ready
+            Form1.LimitPerClick = LicenseManager.GetTrialJobCount()
+
             If String.IsNullOrEmpty(licenseKey) Then
-                Form1.isNotActivated = False
 
-                If Not LicenseManager.IsTrialValid() Then
-                    MessageBox.Show("Your 3-day trial has expired. Please activate your license.",
-                                    department & " Trial Expired",
-                                    MessageBoxButtons.OK,
-                                    MessageBoxIcon.Exclamation)
-
-                    Using actv_form As New Activation()
-                        Dim activationResult As DialogResult = actv_form.ShowDialog()
-                        If activationResult <> DialogResult.OK Then
-                            e.Cancel = True
-                            Return
-                        End If
-                    End Using
-                Else
-
-                    MessageBox.Show("No License Key found. Starting in trial state." & vbCrLf &
+                Select Case licenseState
+                    Case LicenseManager.LicenseState.Trial
+                        MessageBox.Show("No License Key found. Starting in trial state." & vbCrLf &
                                     "Trial expires in " & (3 - (Date.Now - Date.Parse(LicenseManager.GetTrialInstallDate())).Days) & " day(s).",
                                     department & " - Trial State",
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Information)
 
-                    Form1.ToolStripStatusLabel2.Text = username & "  /"
-                    Form1.ToolStripStatusLabel4.Text = department & "  /"
-                    Form1.ToolStripStatusLabel6.Text = departmentId & "  /"
-                End If
+                        Form1.ToolStripStatusLabel2.Text = username & "  /"
+                        Form1.ToolStripStatusLabel4.Text = department & "  /"
+                        Form1.ToolStripStatusLabel6.Text = departmentId & "  /"
+                        Form1.isNotActivated = False
+
+                    Case LicenseManager.LicenseState.TrialExpired
+                        MessageBox.Show("Your 3-day trial has expired. Please activate your license.",
+                                    department & " Trial Expired",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Exclamation)
+
+                        Form1.isNotActivated = False
+                End Select
             Else
                 Dim validator As New LicenseValidator()
                 Dim result As LicenseValidationResult = Nothing
                 Dim myHWID As String = LicenseManager.GetHWID()
 
                 Try
-                    result = Task.Run(Function() validator.ValidateLicense(licenseKey, myHWID, department, departmentId)).Result
+                    result = Await validator.ValidateLicense(licenseKey, myHWID, department, departmentId)
                 Catch ex As Exception
                     MessageBox.Show("Could not connect to the license server. Please check your internet connection." &
                                     vbCrLf & vbCrLf & "Error: " & ex.Message,
