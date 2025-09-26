@@ -1,4 +1,4 @@
-﻿# 🗓️ Timetable System v1.5 rev1  
+﻿# 🗓️ Timetable System v1.5 rev2
 ### :desktop_computer: Timetable Management System built with Visual Basic .NET 8 Core  
 
 ---
