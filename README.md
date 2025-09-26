@@ -3,36 +3,9 @@
 
 ---
 
-## 📌 Updates & Changelog  
+## 📌 Updates & Changelog  \
 
-### [v1.5.1] - 2025-09-27  
-
-#### 🔥 New Features  
-- **Marquee Text Display**  
-  Displays a scrolling marquee text to notify the user when the trial period is about to expire within 3 days.  
-
-- **UI Revamped**  
-  - Removed the border of the system to implement a flat-style interface.  
-  - Added custom minimize and close buttons to enhance the user interface.  
-  - The sign-out method remains the same but is now located in a new ledger.  
-
-#### 🛠 Improvements  
-- **3-Day Grace Period / Trial**  
-  Allows the user to test the application for 3 days from the first launch before the trial expires.  
-
-- **Expired Trial**  
-  If the trial of the application has expired, the user can still use it but with limited features:  
-  - 🔒 Capped registration of jobs/projects to a maximum of 5  
-  - 🗑️ Unlimited deletion of projects  
-  - ⚙️ Limited usage of customization features  
-  - ⛔ No access to exporting records to Excel (including export filtering mode)  
-
-- **Resilient Error Handling**  
-  Improved handling of missing, corrupted, or incomplete registry values to reduce startup failures and false tampering alerts.  
-
----
-
-### [v1.5.0] - 2025-09-12  
+### [v1.5.1] - 2025-09-12  
 
 #### 🔥 New Features  
 - **7-Day Trial System**  
@@ -55,6 +28,30 @@
 
 - **False Tamper Alerts**  
   Fixed a bug where missing registry trial entries incorrectly triggered tampering warnings.  
+
+---
+
+### [v1.5.2] - 2025-09-27  
+
+#### 🔥 New Features  
+- **Marquee Text Display**  
+  Displays a scrolling marquee text to notify the user when the trial period is about to expire within 3 days.  
+
+- **UI Revamped**  
+  - Removed the border of the system to implement a flat-style interface.  
+  - Added custom minimize and close buttons to enhance the user interface.  
+  - The sign-out method remains the same but is now located in a new ledger.  
+
+#### 🛠 Improvements  
+- **3-Day Grace Period / Trial**  
+  Allows the user to test the application for 3 days from the first launch before the trial expires.  
+
+- **Expired Trial**  
+  If the trial of the application has expired, the user can still use it but with limited features:  
+  - 🔒 Capped registration of jobs/projects to a maximum of 5  
+  - 🗑️ Unlimited deletion of projects  
+  - ⚙️ Limited usage of customization features  
+  - ⛔ No access to exporting records to Excel (including export filtering mode)  
 
 ---
 
