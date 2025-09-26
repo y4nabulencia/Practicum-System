@@ -80,6 +80,7 @@ Namespace My
                         Form1.ToolStripStatusLabel2.Text = username & "  /"
                         Form1.ToolStripStatusLabel4.Text = department & "  /"
                         Form1.ToolStripStatusLabel6.Text = departmentId & "  /"
+                        Form1.marqueeText = "Your product is running in trial mode. Select and purchase your prefered license in the 'Purchase' tab. Product will expire in: " & (3 - (Date.Now - Date.Parse(LicenseManager.GetTrialInstallDate())).Days) & " day(s)."
                         Form1.isNotActivated = False
 
                     Case LicenseManager.LicenseState.TrialExpired
@@ -88,6 +89,10 @@ Namespace My
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Exclamation)
 
+                        Form1.ToolStripStatusLabel2.Text = username & "  /"
+                        Form1.ToolStripStatusLabel4.Text = department & "  /"
+                        Form1.ToolStripStatusLabel6.Text = departmentId & "  /"
+                        Form1.marqueeText = "3-day trial has expired. Limiting feature enforcing."
                         Form1.isNotActivated = False
                 End Select
             Else

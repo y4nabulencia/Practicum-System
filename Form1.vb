@@ -1,4 +1,5 @@
-﻿Public Class Form1
+﻿Imports System.Runtime.InteropServices
+Public Class Form1
 
     Public isSignOut As Boolean = False
     Public isRestarting As Boolean = False
@@ -17,37 +18,26 @@
 
     Public isNotActivated As Boolean = False
 
-    ' 🔹 Centralized restart logic
+    ' Centralized restart logic
     Public Shared Sub RestartApp()
         LicenseManager.ClearUserSession()
         Application.Restart()
         Environment.Exit(0)
     End Sub
 
-    Private Sub Form1_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
-        ' If restarting, skip confirmation
-        If isRestarting Then
-            Return
-        End If
+    <DllImport("user32.dll", EntryPoint:="ReleaseCapture")>
+    Private Shared Sub ReleaseCapture()
+    End Sub
 
-        ' Normal close → confirm sign-out
-        If Not isSignOut Then
-            e.Cancel = True
-            Dim result As DialogResult = MessageBox.Show(
-                "Do you really want to sign out?",
-                "Sign out session",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question
-            )
+    <DllImport("user32.dll", EntryPoint:="SendMessage")>
+    Private Shared Sub SendMessage(hWnd As IntPtr, wMsg As Integer, wParam As Integer, lParam As Integer)
+    End Sub
 
-            If result = DialogResult.Yes Then
-                isSignOut = True
-                isRestarting = True
-
-                ' 🔹 Use the shared restart method
-                RestartApp()
-            End If
-        End If
+    Private Const WM_NCLBUTTONDOWN As Integer = &HA1
+    Private Const HTCAPTION As Integer = 2
+    Private Sub DragForm()
+        ReleaseCapture()
+        SendMessage(Me.Handle, WM_NCLBUTTONDOWN, HTCAPTION, 0)
     End Sub
     Private Function LoadJobs() As List(Of JobEntry)
         If String.IsNullOrWhiteSpace(_departmentId) Then
@@ -122,7 +112,6 @@
             End If
         End Sub
     End Class
-
     Public Sub GenerateCalendar(startDate As Date)
         Dim jobs As List(Of JobEntry)
         Try
@@ -137,6 +126,7 @@
             job.Status = GetJobStatus(job, today)
         Next
 
+        ' group jobs by date
         Dim jobsByDate As New Dictionary(Of Date, List(Of JobEntry))
         For Each job In jobs
             Dim totalDays As Integer = (job.EndDate.Date - job.StartDate.Date).Days
@@ -152,77 +142,105 @@
         pnlCalendar.SuspendLayout()
         pnlCalendar.Controls.Clear()
 
+        ' fixed values
         Dim columns As Integer = 7
         Dim tileMargin As Integer = 5
-        Dim availableWidth As Integer = pnlCalendar.ClientSize.Width - (tileMargin * (columns + 1))
-        Dim tileWidth As Integer = Math.Max(50, (availableWidth \ columns) - 1)
-        Dim tileHeight As Integer = CInt(tileWidth * 1)
+        Dim headerHeight As Integer = 45
+
+        ' figure out how many rows we need
         Dim firstDayOfMonth As New Date(startDate.Year, startDate.Month, 1)
         Dim daysInMonth As Integer = Date.DaysInMonth(startDate.Year, startDate.Month)
         Dim startDayOfWeek As Integer = CInt(firstDayOfMonth.DayOfWeek)
-        Dim currentCol As Integer = startDayOfWeek
-        Dim rowTiles As New List(Of Panel)
-        Dim headerHeight As Integer = 45
-        Dim rowY As Integer = headerHeight + tileMargin
+        Dim cellsNeeded As Integer = startDayOfWeek + daysInMonth
+        Dim rows As Integer = CInt(Math.Ceiling(cellsNeeded / columns))
 
+        ' tile sizes so they fill the panel
+        Dim availableWidth As Integer = pnlCalendar.ClientSize.Width - (tileMargin * (columns + 1))
+        Dim tileWidth As Integer = Math.Max(50, (availableWidth \ columns))
+        Dim availableHeight As Integer = pnlCalendar.ClientSize.Height - headerHeight - (tileMargin * (rows + 1))
+        Dim tileHeight As Integer = Math.Max(50, (availableHeight \ rows))
+
+        ' header labels
         Dim daysOfWeek = {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"}
         For i = 0 To 6
             Dim headerLabel As New Label With {
-                .Text = daysOfWeek(i),
-                .Width = tileWidth,
-                .Height = headerHeight,
-                .Left = (tileWidth + tileMargin) * i,
-                .Top = 0,
-                .TextAlign = ContentAlignment.MiddleCenter,
-                .Font = New Font("Aptos Display", 12, FontStyle.Bold),
-                .BackColor = Color.LightGray,
-                .BorderStyle = BorderStyle.FixedSingle
-            }
+            .Text = daysOfWeek(i),
+            .Width = tileWidth,
+            .Height = headerHeight,
+            .Left = (tileWidth + tileMargin) * i + tileMargin,
+            .Top = 0,
+            .TextAlign = ContentAlignment.MiddleCenter,
+            .Font = New Font("Aptos Display", 12, FontStyle.Bold),
+            .BackColor = Color.LightGray,
+            .BorderStyle = BorderStyle.FixedSingle
+        }
             pnlCalendar.Controls.Add(headerLabel)
         Next
 
+        ' day tiles
+        Dim currentCol As Integer = startDayOfWeek
+        Dim rowY As Integer = headerHeight + tileMargin
         For day = 1 To daysInMonth
             Dim currentDate As New Date(startDate.Year, startDate.Month, day)
-
             Dim jobsToday As List(Of JobEntry) =
-                If(jobsByDate.ContainsKey(currentDate.Date), jobsByDate(currentDate.Date), New List(Of JobEntry))
+            If(jobsByDate.ContainsKey(currentDate.Date), jobsByDate(currentDate.Date), New List(Of JobEntry))
 
             Dim tilePanel As New Panel With {
-                .Width = tileWidth,
-                .Height = tileHeight,
-                .BorderStyle = BorderStyle.FixedSingle,
-                .BackColor = If(jobsToday.Any(), Color.Azure, Color.White),
-                .Font = New Font("Aptos Display", 10, FontStyle.Regular),
-                .Left = (tileWidth + tileMargin) * currentCol,
-                .Top = rowY,
-                .Tag = currentDate
-            }
+            .Width = tileWidth,
+            .Height = tileHeight,
+            .BorderStyle = BorderStyle.FixedSingle,
+            .BackColor = If(jobsToday.Any(), Color.Azure, Color.White),
+            .Font = New Font("Aptos Display", 10, FontStyle.Regular),
+            .Left = (tileWidth + tileMargin) * currentCol + tileMargin,
+            .Top = rowY,
+            .Tag = currentDate
+        }
 
             Dim lblDay As New Label With {
-                .Text = day.ToString(),
-                .Font = New Font("Segoe UI", 9, FontStyle.Bold),
-                .AutoSize = False,
-                .Location = New Point(5, 5),
-                .ForeColor = Color.Black,
+            .Text = day.ToString(),
+            .Font = New Font("Segoe UI", 9, FontStyle.Bold),
+            .AutoSize = False,
+            .Location = New Point(5, 5),
+            .ForeColor = Color.Black,
+            .BackColor = Color.Transparent,
+            .Tag = currentDate
+        }
+            AddHandler lblDay.Click, AddressOf Tile_Click
+            tilePanel.Controls.Add(lblDay)
+
+            ' jobs list
+            If jobsToday.Any() Then
+                Dim jobsContainer As New FlowLayoutPanel With {
+                .Location = New Point(5, lblDay.Bottom + 2),
+                .Size = New Size(tileWidth - 10, tileHeight - lblDay.Bottom - 7),
+                .AutoScroll = True,
+                .FlowDirection = FlowDirection.TopDown,
+                .WrapContents = False,
                 .BackColor = Color.Transparent,
                 .Tag = currentDate
             }
-            AddHandler lblDay.Click, AddressOf Tile_Click
 
-            If jobsToday.Any() Then
-                Dim jobsContainer As New FlowLayoutPanel With {
-                    .Location = New Point(5, lblDay.Bottom + 2),
-                    .Size = New Size(tileWidth - 10, tileHeight - lblDay.Bottom - 7),
-                    .AutoScroll = True,
-                    .FlowDirection = FlowDirection.TopDown,
-                    .WrapContents = False,
-                    .BackColor = Color.Transparent,
-                    .Tag = currentDate,
-                    .AutoSize = True,
-                    .AutoSizeMode = AutoSizeMode.GrowAndShrink
+                Dim sampleJobHeight As Integer = 0
+                If jobsToday.Count > 0 Then
+                    Dim sampleJob = jobsToday(0)
+                    Dim backColor As Color = Color.LightPink
+                    If Not String.IsNullOrEmpty(sampleJob.BackColorHex) Then
+                        Try
+                            backColor = ColorTranslator.FromHtml(sampleJob.BackColorHex)
+                        Catch
+                            backColor = Color.LightPink
+                        End Try
+                    End If
+                    Dim sampleLabel As New Label With {
+                    .Text = "• " & sampleJob.Title & Environment.NewLine & "Status: " & sampleJob.Status.ToUpper(),
+                    .Font = New Font("Aptos Display", 9.5, FontStyle.Regular)
                 }
+                    sampleJobHeight = TextRenderer.MeasureText(sampleLabel.Text, sampleLabel.Font, sampleLabel.MaximumSize).Height + 6
+                End If
 
-                Dim maxJobsToShow As Integer = 3
+                Dim availableJobHeight As Integer = jobsContainer.Height
+                Dim maxJobsToShow As Integer = If(sampleJobHeight > 0, Math.Max(1, availableJobHeight \ (sampleJobHeight + 2)), 0)
+
                 For i As Integer = 0 To Math.Min(jobsToday.Count - 1, maxJobsToShow - 1)
                     Dim job = jobsToday(i)
                     Dim status As String = job.Status
@@ -237,62 +255,52 @@
                     End If
 
                     Dim jobLabel As New Label With {
-                        .Text = "• " & job.Title & Environment.NewLine & "Status: " & status.ToUpper(),
-                        .Font = New Font("Aptos Display", 9.5, FontStyle.Regular),
-                        .Margin = New Padding(0, 0, 0, 2),
-                        .BackColor = backColor,
-                        .ForeColor = GetContrastColor(backColor),
-                        .BorderStyle = BorderStyle.FixedSingle,
-                        .TextAlign = ContentAlignment.MiddleLeft,
-                        .Tag = currentDate
-                    }
-
-
+                    .Text = "• " & job.Title & Environment.NewLine & "Status: " & status.ToUpper(),
+                    .Font = New Font("Aptos Display", 9.5, FontStyle.Regular),
+                    .Margin = New Padding(0, 0, 0, 2),
+                    .BackColor = backColor,
+                    .ForeColor = GetContrastColor(backColor),
+                    .BorderStyle = BorderStyle.FixedSingle,
+                    .TextAlign = ContentAlignment.MiddleLeft,
+                    .Tag = currentDate
+                }
                     jobLabel.Height = TextRenderer.MeasureText(jobLabel.Text, jobLabel.Font, jobLabel.MaximumSize).Height + 6
                     jobLabel.Width = jobsContainer.Width - 10
-
                     jobsContainer.Controls.Add(jobLabel)
                     AddHandler jobLabel.Click, AddressOf Tile_Click
                 Next
 
                 If jobsToday.Count > maxJobsToShow Then
                     Dim moreLabel As New Label With {
-                        .Text = $"+{jobsToday.Count - maxJobsToShow} more project...",
-                        .Font = New Font("Segoe UI", 8, FontStyle.Italic),
-                        .Size = New Size(jobsContainer.Width, 20),
-                        .Margin = New Padding(0),
-                        .BackColor = Color.Transparent,
-                        .ForeColor = Color.Gray,
-                        .TextAlign = ContentAlignment.MiddleLeft,
-                        .Tag = currentDate
-                    }
+                    .Text = $"+{jobsToday.Count - maxJobsToShow} more project...",
+                    .Font = New Font("Aptos Display", 9, FontStyle.Italic),
+                    .Size = New Size(jobsContainer.Width, 20),
+                    .Margin = New Padding(0),
+                    .BackColor = Color.Transparent,
+                    .ForeColor = Color.Gray,
+                    .TextAlign = ContentAlignment.MiddleLeft,
+                    .Tag = currentDate
+                }
                     jobsContainer.Controls.Add(moreLabel)
                     AddHandler moreLabel.Click, AddressOf Tile_Click
                 End If
+
                 tilePanel.Controls.Add(jobsContainer)
             End If
 
-            tilePanel.Controls.Add(lblDay)
             AddHandler tilePanel.Click, AddressOf Tile_Click
             pnlCalendar.Controls.Add(tilePanel)
-            rowTiles.Add(tilePanel)
 
             currentCol += 1
             If currentCol >= columns Then
                 currentCol = 0
-                rowY += rowTiles.Max(Function(p) p.Height) + tileMargin
-                rowTiles.Clear()
+                rowY += tileHeight + tileMargin
             End If
         Next
 
-        If rowTiles.Count > 0 Then
-            rowY += rowTiles.Max(Function(p) p.Height) + tileMargin
-        End If
-
-        pnlCalendar.AutoScroll = True
+        pnlCalendar.AutoScroll = False  ' no scrolling needed
         pnlCalendar.ResumeLayout()
     End Sub
-
     Private Sub Tile_PreviewKeyDown(sender As Object, e As PreviewKeyDownEventArgs)
         If e.KeyCode = Keys.Left OrElse e.KeyCode = Keys.Right Then
             e.IsInputKey = True
@@ -399,6 +407,9 @@
         End With
 
     End Sub
+    Public marqueeX As Integer
+    Public marqueeText As String
+    Public marqueeFont As New Font("Aptos Display", 11, FontStyle.Regular)
 
     Private Async Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
@@ -455,13 +466,30 @@
 
         LimitPerClick = LicenseManager.GetTrialJobCount()
 
+        'marqueeeffect
+        AddHandler StatusStrip2.Paint, AddressOf StatusStrip2_Paint
+
+        marqueeX = StatusStrip2.Width
+        Timer1.Interval = 10
+        Timer1.Start()
+
         GenerateCalendar(currentDate)
         LoadJobCmb()
         DisableAllControls()
         LoadRecords()
         btnIcon()
     End Sub
-
+    Private Sub StatusStrip2_Paint(sender As Object, e As PaintEventArgs)
+        TextRenderer.DrawText(e.Graphics, marqueeText, marqueeFont, New Point(marqueeX, 2), Color.Black)
+    End Sub
+    Private Sub Timer1_Tick(sender As Object, e As EventArgs) Handles Timer1.Tick
+        marqueeX -= 1
+        Dim textWidth As Integer = TextRenderer.MeasureText(marqueeText, marqueeFont).Width
+        If marqueeX + textWidth < 0 Then
+            marqueeX = StatusStrip2.Width
+        End If
+        StatusStrip2.Invalidate() ' forces redraw
+    End Sub
 
     Private Sub Tile_Click(sender As Object, e As EventArgs)
         Dim clickedPanel As Panel
@@ -987,5 +1015,69 @@
 
     Private Sub cbDesc_CheckedChanged(sender As Object, e As EventArgs) Handles cbDesc.CheckedChanged
 
+    End Sub
+
+    Private Sub ToolStripStatusLabel7_Click(sender As Object, e As EventArgs) Handles ToolStripStatusLabel7.Click
+
+    End Sub
+
+    Private Sub BorderlessButton5_MouseEnter(sender As Object, e As EventArgs) Handles BorderlessButton5.MouseEnter
+        BorderlessButton5.Image = My.Resources.ic_close_blue
+    End Sub
+
+    Private Sub BorderlessButton5_MouseLeave(sender As Object, e As EventArgs) Handles BorderlessButton5.MouseLeave
+        BorderlessButton5.Image = My.Resources.ic_close
+    End Sub
+
+    Private Sub BorderlessButton6_MouseEnter(sender As Object, e As EventArgs) Handles BorderlessButton6.MouseEnter
+        BorderlessButton6.Image = My.Resources.ic_maximize_blue
+    End Sub
+
+    Private Sub BorderlessButton6_MouseLeave(sender As Object, e As EventArgs) Handles BorderlessButton6.MouseLeave
+        BorderlessButton6.Image = My.Resources.ic_maximize2
+    End Sub
+
+    Private Sub BorderlessButton5_Click(sender As Object, e As EventArgs) Handles BorderlessButton5.Click
+        ' If restarting, skip confirmation
+        If isRestarting Then
+            Return
+        End If
+
+        ' Normal close → confirm sign-out
+        If Not isSignOut Then
+            Dim result As DialogResult = MessageBox.Show(
+                "Do you really want to sign out?",
+                "Sign out session",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            )
+
+            If result = DialogResult.Yes Then
+                isSignOut = True
+                isRestarting = True
+
+                ' 🔹 Use the shared restart method
+                RestartApp()
+            End If
+        End If
+    End Sub
+
+    Private Sub BorderlessButton6_Click(sender As Object, e As EventArgs) Handles BorderlessButton6.Click
+        If Me.WindowState = FormWindowState.Maximized Then
+            Me.WindowState = FormWindowState.Normal
+        Else
+            Me.WindowState = FormWindowState.Maximized
+        End If
+    End Sub
+
+    Private Sub Panel6_MouseDown(sender As Object, e As MouseEventArgs) Handles Panel6.MouseDown
+        If e.Button = MouseButtons.Left Then
+            DragForm()
+        End If
+    End Sub
+    Private Sub StatusStrip2_MouseDown(sender As Object, e As MouseEventArgs) Handles StatusStrip2.MouseDown
+        If e.Button = MouseButtons.Left Then
+            DragForm()
+        End If
     End Sub
 End Class
