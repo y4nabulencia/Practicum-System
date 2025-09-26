@@ -118,14 +118,17 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="ic_deletejob" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\assets\ic_deletejob.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="ic_close_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\assets\ic_close_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ic_close3" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\assets\ic_close.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="ic_manage_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\assets\ic_manage_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="ic_records_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\assets\ic_records_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="ic_addjob" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\assets\ic_addjob.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="ic_records" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\assets\ic_records.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -133,19 +136,49 @@
   <data name="ic_addjob_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\assets\ic_addjob_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="ic_deletejob_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\assets\ic_deletejob_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="ic_close2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\assets\ic_close.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="ic_addjob" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\assets\ic_addjob.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="ic_records_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\assets\ic_records_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="ic_manage" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\assets\ic_manage.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="ic_records_white1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\assets\ic_records_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ic_maximize1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\assets\ic_maximize.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ic_deletejob" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\assets\ic_deletejob.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ic_deletejob_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\assets\ic_deletejob_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ic_maximize_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\assets\ic_maximize_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ic_close1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\assets\ic_close.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="ic_records1" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\assets\ic_records.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="ic_records_white1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\assets\ic_records_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="ic_maximize2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\assets\ic_maximize.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ic_close" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\assets\ic_close.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ic_maximize" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\assets\ic_maximize.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ic_close_blue" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\assets\ic_close_blue.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ic_maximize_blue" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\assets\ic_maximize_blue.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>
