@@ -3,7 +3,7 @@
 
 ---
 
-## 📌 Updates & Changelog  \
+## 📌 Updates & Changelog
 
 ### [v1.5.1] - 2025-09-12  
 
