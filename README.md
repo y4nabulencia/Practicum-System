@@ -119,8 +119,3 @@ The Timetable System provides an efficient way to organize, manage, and track pr
 - :arrow_right: **MySQL** – Database for storing job entries, department data, and system records.  
 
 ---
-
-## 🗓️ Planned Features  
-
-- 💳 **GCash Payment Integration**  
-  Display merchant QR codes for purchases with fixed amounts, and later verify scanned payments automatically.  
